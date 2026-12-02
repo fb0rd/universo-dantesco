@@ -1,0 +1,28 @@
+{
+ "_nota": "Versi celebri e di servizio APPROVATI dal docente (fase 4, 28/11/2026). Lezione di Poletto 1894; dove l'OCR di Poletto non è leggibile, Costa 1844 (indicato in 'fonte'). Numeri verificati sulle fonti.",
+ "versi": [
+  {"id": "v-inf-2-1", "luogo": "inf-selva", "versi": ["Lo giorno se n'andava, e l'aer bruno"], "citazione": "Inf., II, 1", "fonte": "Poletto"},
+  {"id": "v-inf-3-51", "luogo": "inf-antinferno", "versi": ["Non ragioniam di lor, ma guarda e passa."], "citazione": "Inf., III, 51", "fonte": "Poletto"},
+  {"id": "v-inf-3-95", "luogo": "inf-acheronte", "versi": ["Vuolsi così colà, dove si puote", "Ciò che si vuole, e più non dimandare."], "citazione": "Inf., III, 95-96", "fonte": "Poletto"},
+  {"id": "v-inf-5-103", "luogo": "inf-c2", "versi": ["Amor, ch'a nullo amato amar perdona,"], "citazione": "Inf., V, 103", "fonte": "Poletto"},
+  {"id": "v-inf-26-118", "luogo": "inf-b8", "versi": ["Considerate la vostra semenza:", "Fatti non foste a viver come bruti,", "Ma per seguir virtute e conoscenza."], "citazione": "Inf., XXVI, 118-120", "fonte": "Poletto"},
+  {"id": "v-inf-33-75", "luogo": "inf-antenora", "versi": ["Poscia, più che il dolor, potè il digiuno."], "citazione": "Inf., XXXIII, 75", "fonte": "Costa"},
+  {"id": "v-inf-34-139", "luogo": "inf-burella", "versi": ["E quindi uscimmo a riveder le stelle."], "citazione": "Inf., XXXIV, 139", "fonte": "Poletto"},
+  {"id": "v-pur-1-1", "luogo": "pur-spiaggia", "versi": ["Per correr miglior acqua alza le vele", "Omai la navicella del mio ingegno,"], "citazione": "Purg., I, 1-2", "fonte": "Poletto"},
+  {"id": "v-pur-1-71", "luogo": "pur-spiaggia", "versi": ["Libertà va cercando, ch'è sì cara,"], "citazione": "Purg., I, 71", "fonte": "Poletto"},
+  {"id": "v-pur-6-76", "luogo": "pur-violenti", "versi": ["Ahi serva Italia, di dolore ostello,"], "citazione": "Purg., VI, 76", "fonte": "Poletto"},
+  {"id": "v-pur-30-48", "luogo": "pur-eden", "versi": ["Conosco i segni dell'antica fiamma."], "citazione": "Purg., XXX, 48", "fonte": "Poletto"},
+  {"id": "v-pur-33-145", "luogo": "pur-eden", "versi": ["Puro e disposto a salire alle stelle."], "citazione": "Purg., XXXIII, 145", "fonte": "Poletto"},
+  {"id": "v-par-1-1", "luogo": "par-ascesa", "versi": ["La gloria di Colui, che tutto muove,"], "citazione": "Par., I, 1", "fonte": "Poletto"},
+  {"id": "v-par-3-85", "luogo": "par-luna", "versi": ["E la sua volontade è nostra pace:"], "citazione": "Par., III, 85", "fonte": "Poletto"},
+  {"id": "v-par-17-58", "luogo": "par-marte", "versi": ["Tu proverai sì come sa di sale", "Lo pane altrui,"], "citazione": "Par., XVII, 58-59", "fonte": "Poletto"},
+  {"id": "v-par-33-1", "luogo": "par-empireo", "versi": ["Vergine madre, figlia del tuo Figlio,"], "citazione": "Par., XXXIII, 1", "fonte": "Poletto"},
+  {"id": "v-par-33-145", "luogo": "par-empireo", "versi": ["L'Amor che muove il Sole e l'altre stelle."], "citazione": "Par., XXXIII, 145", "fonte": "Poletto"}
+ ],
+ "servizio": [
+  {"id": "s-capriola", "momento": "capovolta", "luogo": "inf-burella", "versi": ["Io levai gli occhi, e credetti vedere", "Lucifero com'io l'avea lasciato,", "E vidigli le gambe in su tenere."], "citazione": "Inf., XXXIV, 88-90", "fonte": "Poletto"},
+  {"id": "s-stazio", "momento": "guida-stazio", "luogo": "pur-c5", "versi": ["Ci apparve un'ombra; e dietro a noi venía,"], "citazione": "Purg., XXI, 10", "fonte": "Poletto"},
+  {"id": "s-beatrice", "momento": "guida-beatrice", "luogo": "pur-eden", "versi": ["Ma Virgilio n'avea lasciati scemi", "Di sè, Virgilio dolcissimo padre,"], "citazione": "Purg., XXX, 49-50", "fonte": "Poletto"},
+  {"id": "s-bernardo", "momento": "guida-bernardo", "luogo": "par-empireo", "versi": ["Uno intendeva, ed altro mi rispose:"], "citazione": "Par., XXXI, 58", "fonte": "Poletto"}
+ ]
+}

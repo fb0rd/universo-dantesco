@@ -1,0 +1,2013 @@
+[
+ {
+  "id": "dore-000",
+  "file": "000_dante.jpg",
+  "riquadro": [
+   346,
+   345,
+   1810,
+   2093
+  ],
+  "rotazione": 0,
+  "cantica": null,
+  "soggetto": "Ritratto di Dante (antiporta)"
+ },
+ {
+  "id": "dore-001",
+  "file": "001_Inferno_Canto-I_Selva oscura.jpg",
+  "riquadro": [
+   2117,
+   44,
+   3715,
+   2267
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "I",
+  "soggetto": "Selva oscura",
+  "corsivo": [
+   "Nel mezzo del cammin di nostra vita",
+   "Mi ritrovai per una selva oscura..."
+  ],
+  "citazione": "Inf., I, 1-2",
+  "luogo": "inf-selva"
+ },
+ {
+  "id": "dore-002",
+  "file": "002_Inferno_Canto-I_Allora si mosse.jpg",
+  "riquadro": [
+   2093,
+   291,
+   3879,
+   2275
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "I",
+  "soggetto": "Allora si mosse",
+  "corsivo": [
+   "Allor si mosse, e io li tenni retro."
+  ],
+  "citazione": "Inf., I, 136",
+  "luogo": "inf-selva"
+ },
+ {
+  "id": "dore-003",
+  "file": "003_Inferno_Canto-III_Porta dell'Inferno.jpg",
+  "riquadro": [
+   1921,
+   308,
+   3506,
+   2253
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "III",
+  "soggetto": "Porta dell'Inferno",
+  "corsivo": [
+   "« Lasciate ogni speranza, voi ch'entrate! »"
+  ],
+  "citazione": "Inf., III, 9",
+  "luogo": "inf-antinferno"
+ },
+ {
+  "id": "dore-004",
+  "file": "004_Inferno_Canto-III_Caronte.jpg",
+  "riquadro": [
+   1952,
+   272,
+   3529,
+   2218
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "III",
+  "soggetto": "Caronte",
+  "corsivo": [
+   "Ed ecco verso noi venir per nave",
+   "Un vecchio bianco per antico pelo,",
+   "Gridando: « Guai a voi, anime prave!... »"
+  ],
+  "citazione": "Inf., III, 82-84",
+  "luogo": "inf-acheronte"
+ },
+ {
+  "id": "dore-005",
+  "file": "005_Inferno_Canto-III_Mal seme d'Adamo.jpg",
+  "riquadro": [
+   1940,
+   311,
+   3523,
+   2256
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "III",
+  "soggetto": "Mal seme d'Adamo",
+  "corsivo": [
+   "Similemente il mal seme d'Adamo",
+   "Gittansi di quel lito ad una ad una..."
+  ],
+  "citazione": "Inf., III, 115-116",
+  "luogo": "inf-acheronte"
+ },
+ {
+  "id": "dore-006",
+  "file": "006_Inferno_Canto-IV_Bella scuola nel Limbo.jpg",
+  "riquadro": [
+   1912,
+   303,
+   3491,
+   2248
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "IV",
+  "soggetto": "Bella scuola nel Limbo",
+  "corsivo": [
+   "Così vidi adunar la bella scuola",
+   "Di quel signor de l'altissimo canto",
+   "Che sovra gli altri com'aquila vola."
+  ],
+  "citazione": "Inf., IV, 94-96",
+  "luogo": "inf-c1"
+ },
+ {
+  "id": "dore-007",
+  "file": "007_Inferno_Canto-V_Minòs orribilmente, e ringhia.jpg",
+  "riquadro": [
+   2011,
+   301,
+   3605,
+   2251
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "V",
+  "soggetto": "Minòs orribilmente, e ringhia",
+  "corsivo": [
+   "Stavvi Minòs orribilmente, e ringhia."
+  ],
+  "citazione": "Inf., V, 4",
+  "luogo": "inf-c2"
+ },
+ {
+  "id": "dore-008",
+  "file": "008_Inferno_Canto-V_Paolo e Francesca.jpg",
+  "riquadro": [
+   2074,
+   298,
+   3667,
+   2250
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "V",
+  "soggetto": "Paolo e Francesca",
+  "corsivo": [
+   "... « Poeta, volentieri",
+   "Parlerei a quei due che 'nsieme vanno,",
+   "E paion sì al vento esser leggieri. »"
+  ],
+  "citazione": "Inf., V, 73-75",
+  "luogo": "inf-c2"
+ },
+ {
+  "id": "dore-009",
+  "file": "009_Inferno_Canto-V_E caddi come corpo morto cade.jpg",
+  "riquadro": [
+   2112,
+   289,
+   3724,
+   2254
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "V",
+  "soggetto": "E caddi come corpo morto cade",
+  "corsivo": [
+   "E caddi come corpo morto cade."
+  ],
+  "citazione": "Inf., V, 142",
+  "luogo": "inf-c2"
+ },
+ {
+  "id": "dore-010",
+  "file": "010_Inferno_Canto-VI_Virgilio vs Cerbero.jpg",
+  "riquadro": [
+   2150,
+   323,
+   3749,
+   2276
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "VI",
+  "soggetto": "Virgilio vs Cerbero",
+  "corsivo": [
+   "Lo duca mio distese le sue spanne,",
+   "Prese la terra, e con piene le pugna",
+   "La gittò dentro a le bramose canne."
+  ],
+  "citazione": "Inf., VI, 25-27",
+  "luogo": "inf-c3"
+ },
+ {
+  "id": "dore-011",
+  "file": "011_Inferno_Canto-VI_Ciacco.jpg",
+  "riquadro": [
+   2140,
+   276,
+   3742,
+   2230
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "VI",
+  "soggetto": "Ciacco",
+  "corsivo": [
+   "Ed elli a me: « La tua città, ch'è piena",
+   "D'invidia sì che già trabocca il sacco,",
+   "Seco mi tenne in la vita serena."
+  ],
+  "citazione": "Inf., VI, 49-51",
+  "luogo": "inf-c3"
+ },
+ {
+  "id": "dore-012",
+  "file": "012_Inferno_Canto-VII_Pluto.jpg",
+  "riquadro": [
+   2140,
+   319,
+   3738,
+   2271
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "VII",
+  "soggetto": "Pluto",
+  "corsivo": [
+   "E disse: « Taci, maladetto lupo;",
+   "Consuma dentro te con la tua rabbia... »"
+  ],
+  "citazione": "Inf., VII, 8-9",
+  "luogo": "inf-c4"
+ },
+ {
+  "id": "dore-013",
+  "file": "013_Inferno_Canto-VII_Avari e prodighi.jpg",
+  "riquadro": [
+   2156,
+   325,
+   3754,
+   2280
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "VII",
+  "soggetto": "Avari e prodighi",
+  "corsivo": [
+   "« ... tutto l'oro ch'è sotto la luna",
+   "E che già fu, di quest'anime stanche",
+   "Non poterebbe farne posare una. »"
+  ],
+  "citazione": "Inf., VII, 64-66",
+  "luogo": "inf-c4"
+ },
+ {
+  "id": "dore-014",
+  "file": "014_Inferno_Canto-VIII_Iracondi.jpg",
+  "riquadro": [
+   2092,
+   262,
+   3710,
+   2241
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "VIII",
+  "soggetto": "Iracondi",
+  "corsivo": [
+   "... « Figlio, or vedi",
+   "L'anime di color cui vinse l'ira... »"
+  ],
+  "citazione": "Inf., VII, 115-116",
+  "luogo": "inf-c5"
+ },
+ {
+  "id": "dore-015",
+  "file": "015_Inferno_Canto-VIII_Filippo Argenti.jpg",
+  "riquadro": [
+   2100,
+   298,
+   3711,
+   2265
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "VIII",
+  "soggetto": "Filippo Argenti",
+  "corsivo": [
+   "Per che 'l maestro accorto lo sospinse",
+   "Dicendo: « Via costà con li altri cani! »"
+  ],
+  "citazione": "Inf., VIII, 41-42",
+  "luogo": "inf-c5"
+ },
+ {
+  "id": "dore-016",
+  "file": "016_Inferno_Canto-VIII_Virgilio vs. Diavoli.jpg",
+  "riquadro": [
+   2105,
+   298,
+   3707,
+   2257
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "VIII",
+  "soggetto": "Virgilio vs. Diavoli",
+  "corsivo": [
+   "Udir non pote' quello ch'a lor porse."
+  ],
+  "citazione": "Inf., VIII, 112",
+  "luogo": "inf-dite"
+ },
+ {
+  "id": "dore-017",
+  "file": "017_Inferno_Canto-IX_Erinni.jpg",
+  "riquadro": [
+   2123,
+   299,
+   3739,
+   2310
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "IX",
+  "soggetto": "Erinni",
+  "corsivo": [
+   "« Guarda » mi disse « le feroci Erine... »"
+  ],
+  "citazione": "Inf., IX, 45",
+  "luogo": "inf-dite"
+ },
+ {
+  "id": "dore-018",
+  "file": "018_Inferno_Canto-IX_Messo celestiale.jpg",
+  "riquadro": [
+   2143,
+   280,
+   3759,
+   2253
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "IX",
+  "soggetto": "Messo celestiale",
+  "corsivo": [
+   "Venne a la porta, e con una verghetta",
+   "L'aperse, che non v'ebbe alcun ritegno."
+  ],
+  "citazione": "Inf., IX, 89-90",
+  "luogo": "inf-dite"
+ },
+ {
+  "id": "dore-019",
+  "file": "019_Inferno_Canto-X_Eresiarchi, Farinata.jpg",
+  "riquadro": [
+   2156,
+   295,
+   3761,
+   2258
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "X",
+  "soggetto": "Eresiarchi, Farinata",
+  "corsivo": [
+   "Ed elli a me: « Qui son li eresiarche",
+   "Con lor seguaci, d'ogni setta... »"
+  ],
+  "citazione": "Inf., IX, 127-128",
+  "luogo": "inf-c6"
+ },
+ {
+  "id": "dore-020",
+  "file": "020_Inferno_Canto-XI_Grand'avello.jpg",
+  "riquadro": [
+   2108,
+   270,
+   3703,
+   2224
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XI",
+  "soggetto": "Grand'avello",
+  "corsivo": [
+   "Ci raccostammo in dietro ad un coperchio",
+   "D'un grand'avello..."
+  ],
+  "citazione": "Inf., XI, 6-7",
+  "luogo": "inf-c6"
+ },
+ {
+  "id": "dore-021",
+  "file": "021_Inferno_Canto-XII_Minotauro.jpg",
+  "riquadro": [
+   2101,
+   277,
+   3702,
+   2233
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XII",
+  "soggetto": "Minotauro",
+  "corsivo": [
+   "E 'n su la punta de la rotta lacca",
+   "L'infamia di Creti era distesa..."
+  ],
+  "citazione": "Inf., XII, 11-12",
+  "luogo": "inf-c7-g1"
+ },
+ {
+  "id": "dore-022",
+  "file": "022_Inferno_Canto-XII_Centauri e violenti contro il prossimo.jpg",
+  "riquadro": [
+   2085,
+   300,
+   3683,
+   2256
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XII",
+  "soggetto": "Centauri e violenti contro il prossimo",
+  "corsivo": [
+   "Noi ci appressammo a quelle fiere snelle."
+  ],
+  "citazione": "Inf., XII, 76",
+  "luogo": "inf-c7-g1"
+ },
+ {
+  "id": "dore-023",
+  "file": "023_Inferno_Canto-XIII_Arpie e foresta dei suicidi, violenti contro se stessi.jpg",
+  "riquadro": [
+   2103,
+   314,
+   3698,
+   2267
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XIII",
+  "soggetto": "Arpie e foresta dei suicidi, violenti contro se stessi",
+  "corsivo": [
+   "Quivi le brutte Arpie lor nidi fanno."
+  ],
+  "citazione": "Inf., XIII, 10",
+  "luogo": "inf-c7-g2"
+ },
+ {
+  "id": "dore-024",
+  "file": "024_Inferno_Canto-XIII_Pier de le Vigne.jpg",
+  "riquadro": [
+   1984,
+   311,
+   3597,
+   2328
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XIII",
+  "soggetto": "Pier de le Vigne",
+  "corsivo": [
+   "E 'l tronco suo gridò: « Perché mi schiante? »"
+  ],
+  "citazione": "Inf., XIII, 33",
+  "luogo": "inf-c7-g2"
+ },
+ {
+  "id": "dore-025",
+  "file": "025_Inferno_Canto-XIV_Sabbione, violenti contro dio.jpg",
+  "riquadro": [
+   2036,
+   282,
+   3633,
+   2280
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XIV",
+  "soggetto": "Sabbione, violenti contro dio",
+  "corsivo": [
+   "Sanza riposo mai era la tresca",
+   "De le misere mani, or quindi or quinci",
+   "Escotendo da sé l'arsura fresca."
+  ],
+  "citazione": "Inf., XIV, 40-42",
+  "luogo": "inf-c7-g3"
+ },
+ {
+  "id": "dore-026",
+  "file": "026_Inferno_Canto-XV_Brunetto Latini, violenti contro la natura.jpg",
+  "riquadro": [
+   2020,
+   310,
+   3621,
+   2326
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XV",
+  "soggetto": "Brunetto Latini, violenti contro la natura",
+  "corsivo": [
+   "... « Siete voi qui, ser Brunetto? »"
+  ],
+  "citazione": "Inf., XV, 30",
+  "luogo": "inf-c7-g3"
+ },
+ {
+  "id": "dore-027",
+  "file": "027_Inferno_Canto-XVII_Gerione.jpg",
+  "riquadro": [
+   2019,
+   283,
+   3632,
+   2254
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XVII",
+  "soggetto": "Gerione",
+  "corsivo": [
+   "E quella sozza imagine di froda",
+   "Sen venne..."
+  ],
+  "citazione": "Inf., XVII, 7-8",
+  "luogo": "inf-burrato"
+ },
+ {
+  "id": "dore-028",
+  "file": "028_Inferno_Canto-XVII_Volo e discesa su Gerione.jpg",
+  "riquadro": [
+   2029,
+   294,
+   3631,
+   2249
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XVII",
+  "soggetto": "Volo e discesa su Gerione",
+  "corsivo": [
+   "Allor fu' io piú timido a lo scoscio..."
+  ],
+  "citazione": "Inf., XVII, 121",
+  "luogo": "inf-burrato"
+ },
+ {
+  "id": "dore-029",
+  "file": "029_Inferno_Canto-XVIII_Fraudolenti e seduttori, Taide.jpg",
+  "riquadro": [
+   2063,
+   276,
+   3683,
+   2254
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XVIII",
+  "soggetto": "Fraudolenti e seduttori, Taide",
+  "corsivo": [
+   "Taide è, la puttana che rispuose",
+   "Al drudo suo, quando disse 'Ho io grazie",
+   "Grandi appo te?': 'Anzi maravigliose!'."
+  ],
+  "citazione": "Inf., XVIII, 133-135",
+  "luogo": "inf-b2"
+ },
+ {
+  "id": "dore-030",
+  "file": "030_Inferno_Canto-XIX_Simoniaci.jpg",
+  "riquadro": [
+   2071,
+   303,
+   3693,
+   2279
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XIX",
+  "soggetto": "Simoniaci",
+  "corsivo": [
+   "Io stava come 'l frate che confessa",
+   "Lo perfido assessin..."
+  ],
+  "citazione": "Inf., XIX, 49-50",
+  "luogo": "inf-b3"
+ },
+ {
+  "id": "dore-031",
+  "file": "031_Inferno_Canto-XXI_Barattieri.jpg",
+  "riquadro": [
+   2080,
+   276,
+   3677,
+   2226
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXI",
+  "soggetto": "Barattieri",
+  "corsivo": [
+   "Poi l'addentar con più di cento raffi..."
+  ],
+  "citazione": "Inf., XXI, 52",
+  "luogo": "inf-b5"
+ },
+ {
+  "id": "dore-032",
+  "file": "032_Inferno_Canto-XXII_Zuffa tra diavoli e Barattieri.jpg",
+  "riquadro": [
+   2077,
+   297,
+   3668,
+   2242
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXII",
+  "soggetto": "Zuffa tra diavoli e Barattieri",
+  "corsivo": [
+   "... si mosse, e gridò: « Tu se' giunto! »"
+  ],
+  "citazione": "Inf., XXII, 126",
+  "luogo": "inf-b5"
+ },
+ {
+  "id": "dore-033",
+  "file": "033_Inferno_Canto-XXII_Malebranche.jpg",
+  "riquadro": [
+   2109,
+   293,
+   3692,
+   2237
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXII",
+  "soggetto": "Malebranche",
+  "corsivo": [
+   "A pena fuoro i piè suoi giunti al letto",
+   "Del fondo giù, ch'e' furono in sul colle",
+   "Sovresso noi..."
+  ],
+  "citazione": "Inf., XXIII, 52-54",
+  "luogo": "inf-b6"
+ },
+ {
+  "id": "dore-034",
+  "file": "034_Inferno_Canto-XXIII_Ipocriti.jpg",
+  "riquadro": [
+   2087,
+   259,
+   3679,
+   2203
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXIII",
+  "soggetto": "Ipocriti",
+  "corsivo": [
+   "... « O Tosco, ch'al collegio",
+   "De l'ipocriti tristi se' venuto,",
+   "Dir chi tu se' non avere in dispregio. »"
+  ],
+  "citazione": "Inf., XXIII, 91-93",
+  "luogo": "inf-b6"
+ },
+ {
+  "id": "dore-035",
+  "file": "035_Inferno_Canto-XXIII_Caifasso.jpg",
+  "riquadro": [
+   2085,
+   286,
+   3685,
+   2245
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXIII",
+  "soggetto": "Caifasso",
+  "corsivo": [
+   "... « Quel confitto che tu miri,",
+   "Consigliò i Farisei che convenia",
+   "Porre un uom per lo popolo a' martiri... »"
+  ],
+  "citazione": "Inf., XXIII, 115-117",
+  "luogo": "inf-b6"
+ },
+ {
+  "id": "dore-036",
+  "file": "036_Inferno_Canto-XXIV_Ladri tormentati da serpi.jpg",
+  "riquadro": [
+   2109,
+   293,
+   3707,
+   2245
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXIV",
+  "soggetto": "Ladri tormentati da serpi",
+  "corsivo": [
+   "Tra questa cruda e tristissima copia",
+   "Correan genti nude e spaventate,",
+   "Sanza sperar pertugio o elitropia."
+  ],
+  "citazione": "Inf., XXIV, 91-93",
+  "luogo": "inf-b7"
+ },
+ {
+  "id": "dore-037",
+  "file": "037_Inferno_Canto-XXV_Metamorfosi dei ladri.jpg",
+  "riquadro": [
+   2038,
+   284,
+   3684,
+   2325
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXV",
+  "soggetto": "Metamorfosi dei ladri",
+  "corsivo": [
+   "Li altri due riguardavano, e ciascuno",
+   "Gridava: « Oh me, Agnel, come ti muti!... »"
+  ],
+  "citazione": "Inf., XXV, 67-68",
+  "luogo": "inf-b7"
+ },
+ {
+  "id": "dore-038",
+  "file": "038_Inferno_Canto-XXVI_Consiglieri fraudolenti immersi in singole fiamme.jpg",
+  "riquadro": [
+   2094,
+   262,
+   3677,
+   2207
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXVI",
+  "soggetto": "Consiglieri fraudolenti immersi in singole fiamme",
+  "corsivo": [
+   "E 'l duca, che mi vide tanto atteso,",
+   "Disse: « Dentro dai fuochi son li spirti;",
+   "Ciascun si fascia di quel ch'elli è inceso. »"
+  ],
+  "citazione": "Inf., XXVI, 46-48",
+  "luogo": "inf-b8"
+ },
+ {
+  "id": "dore-039",
+  "file": "039_Inferno_Canto-XXVIII_Seminatori di scandali e scismi.jpg",
+  "riquadro": [
+   2054,
+   297,
+   3659,
+   2264
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXVIII",
+  "soggetto": "Seminatori di scandali e scismi",
+  "corsivo": [
+   "... « Or vedi com'io mi dilacco!",
+   "Vedi come storpiato è Maometto!... »"
+  ],
+  "citazione": "Inf., XXVIII, 30-31",
+  "luogo": "inf-b9"
+ },
+ {
+  "id": "dore-040",
+  "file": "040_Inferno_Canto-XXVIII_Bertram del Bornio.jpg",
+  "riquadro": [
+   2080,
+   268,
+   3674,
+   2221
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXVIII",
+  "soggetto": "Bertram del Bornio",
+  "corsivo": [
+   "E quel mirava noi, e dicea: « Oh me! »"
+  ],
+  "citazione": "Inf., XXVIII, 123",
+  "luogo": "inf-b9"
+ },
+ {
+  "id": "dore-041",
+  "file": "041_Inferno_Canto-XXIX_Falsatori di metalli 2.jpg",
+  "riquadro": [
+   2062,
+   276,
+   3684,
+   2254
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXIX",
+  "soggetto": "Falsatori di metalli 2",
+  "corsivo": [
+   "Ed allor fu la mia vista più viva",
+   "Giù ver lo fondo, là 've la ministra",
+   "De l'alto Sire infallibil giustizia",
+   "Punisce i falsador che qui registra."
+  ],
+  "citazione": "Inf., XXIX, 54-57",
+  "luogo": "inf-b10"
+ },
+ {
+  "id": "dore-042",
+  "file": "042_Inferno_Canto-XXIX_Falsatori di metalli.jpg",
+  "riquadro": [
+   2097,
+   302,
+   3696,
+   2331
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXIX",
+  "soggetto": "Falsatori di metalli",
+  "corsivo": [
+   "Ma Virgilio mi disse: « Che pur guate?",
+   "Perché la vista tua pur si soffolge",
+   "Là giù tra l'ombre triste smozzicate?... »"
+  ],
+  "citazione": "Inf., XXIX, 4-6",
+  "luogo": "inf-b9"
+ },
+ {
+  "id": "dore-043",
+  "file": "043_Inferno_Canto-XXX_Falsatori di persone.jpg",
+  "riquadro": [
+   2079,
+   259,
+   3695,
+   2231
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXX",
+  "soggetto": "Falsatori di persone",
+  "corsivo": [
+   "... « Quel folletto è Gianni Schicchi,",
+   "E va rabbioso altrui così conciando. »"
+  ],
+  "citazione": "Inf., XXX, 32-33",
+  "luogo": "inf-b10"
+ },
+ {
+  "id": "dore-044",
+  "file": "044_Inferno_Canto-XXX_Mirra.jpg",
+  "riquadro": [
+   1986,
+   267,
+   3581,
+   2230
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXX",
+  "soggetto": "Mirra",
+  "corsivo": [
+   "... « Quell'è l'anima antica",
+   "Di Mirra scellerata, che divenne",
+   "Al padre fuor del dritto amore amica... »"
+  ],
+  "citazione": "Inf., XXX, 37-39",
+  "luogo": "inf-b10"
+ },
+ {
+  "id": "dore-045",
+  "file": "045_Inferno_Canto-XXXI_Nembrotte.jpg",
+  "riquadro": [
+   2030,
+   272,
+   3615,
+   2220
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXXI",
+  "soggetto": "Nembrotte",
+  "corsivo": [
+   "... « Anima sciocca,",
+   "Tienti col corno, e con quel ti disfoga... »"
+  ],
+  "citazione": "Inf., XXXI, 70-71",
+  "luogo": "inf-giganti"
+ },
+ {
+  "id": "dore-046",
+  "file": "046_Inferno_Canto-XXXI_Pozzo dei giganti.jpg",
+  "riquadro": [
+   2025,
+   238,
+   3617,
+   2185
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXXI",
+  "soggetto": "Pozzo dei giganti",
+  "corsivo": [
+   "« Questo superbo volle esser esperto",
+   "Di sua potenza contra il sommo Giove »",
+   "Disse 'l mio Duca..."
+  ],
+  "citazione": "Inf., XXXI, 91-93",
+  "luogo": "inf-giganti"
+ },
+ {
+  "id": "dore-047",
+  "file": "047_Inferno_Canto-XXXI_Poggiati sul fondo del Cocito.jpg",
+  "riquadro": [
+   2005,
+   293,
+   3597,
+   2247
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXXI",
+  "soggetto": "Poggiati sul fondo del Cocito",
+  "corsivo": [
+   "... lievemente al fondo che divora",
+   "Lucifero con Giuda, ci posò..."
+  ],
+  "citazione": "Inf., XXXI, 142-143",
+  "luogo": "inf-giganti"
+ },
+ {
+  "id": "dore-048",
+  "file": "048_Inferno_Canto-XXXII_Traditori.jpg",
+  "riquadro": [
+   2041,
+   275,
+   3645,
+   2237
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXXII",
+  "soggetto": "Traditori",
+  "corsivo": [
+   "Dicere udimmi: « Guarda come passi... »"
+  ],
+  "citazione": "Inf., XXXII, 19",
+  "luogo": "inf-caina"
+ },
+ {
+  "id": "dore-049",
+  "file": "049_Inferno_Canto-XXXII_Traditori.jpg",
+  "riquadro": [
+   2071,
+   264,
+   3664,
+   2216
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXXII",
+  "soggetto": "Traditori",
+  "corsivo": [
+   "... « El converrà che tu ti nomi,",
+   "O che capel qui su non ti rimagna. »"
+  ],
+  "citazione": "Inf., XXXII, 98-99",
+  "luogo": "inf-antenora"
+ },
+ {
+  "id": "dore-050",
+  "file": "050_Inferno_Canto-XXXIII_Conte Ugolino.jpg",
+  "riquadro": [
+   2034,
+   273,
+   3641,
+   2309
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXXIII",
+  "soggetto": "Conte Ugolino",
+  "corsivo": [
+   "Non altrimenti Tideo si rose",
+   "Le tempie a Menalippo per disdegno,",
+   "Che quei faceva il teschio e l'altre cose."
+  ],
+  "citazione": "Inf., XXXII, 130-132",
+  "luogo": "inf-antenora"
+ },
+ {
+  "id": "dore-051",
+  "file": "051_Inferno_Canto-XXXIII_Conte Ugolino nella torre coi figli.jpg",
+  "riquadro": [
+   2060,
+   257,
+   3660,
+   2213
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXXIII",
+  "soggetto": "Conte Ugolino nella torre coi figli",
+  "corsivo": [
+   "Queta'mi allor per non farli piú tristi..."
+  ],
+  "citazione": "Inf., XXXIII, 64",
+  "luogo": "inf-antenora"
+ },
+ {
+  "id": "dore-052",
+  "file": "052_Inferno_Canto-XXXIII_Conte Ugolino nella torre coi figli 2.jpg",
+  "riquadro": [
+   2033,
+   279,
+   3630,
+   2227
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXXIII",
+  "soggetto": "Conte Ugolino nella torre coi figli 2",
+  "corsivo": [
+   "E due dì li chiamai, poi che fur morti..."
+  ],
+  "citazione": "Inf., XXXIII, 74",
+  "luogo": "inf-antenora"
+ },
+ {
+  "id": "dore-053",
+  "file": "053_Inferno_Canto-XXXIV_Lucifero.jpg",
+  "riquadro": [
+   2021,
+   266,
+   3625,
+   2225
+  ],
+  "rotazione": 90,
+  "cantica": "Inferno",
+  "canto_file": "XXXIV",
+  "soggetto": "Lucifero",
+  "corsivo": [
+   "« Ecco Dite »... « ed ecco il loco",
+   "Ove convien che di fortezza t'armi. »"
+  ],
+  "citazione": "Inf., XXXIV, 20-21",
+  "luogo": "inf-giudecca"
+ },
+ {
+  "id": "dore-054",
+  "file": "054_Inferno_Canto-XXXIV_A riveder le stelle.jpg",
+  "riquadro": [
+   2036,
+   267,
+   3628,
+   2221
+  ],
+  "rotazione": 0,
+  "cantica": "Inferno",
+  "canto_file": "XXXIV",
+  "soggetto": "A riveder le stelle",
+  "corsivo": [
+   "Lo duca e io per quel cammino ascoso",
+   "Intrammo a ritornar nel chiaro mondo..."
+  ],
+  "citazione": "Inf., XXXIV, 133-134",
+  "luogo": "inf-burella"
+ },
+ {
+  "id": "dore-055",
+  "file": "055_Purgatorio_Canto-I_Mattino purgatoriale.jpg",
+  "riquadro": [
+   2037,
+   286,
+   3635,
+   2242
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "I",
+  "soggetto": "Mattino purgatoriale",
+  "corsivo": [
+   "Lo bel pianeta che d'amar conforta",
+   "Faceva tutto rider l'oriente,",
+   "Velando i Pesci ch'erano in sua scorta."
+  ],
+  "citazione": "Purg., I, 19-21",
+  "luogo": "pur-spiaggia"
+ },
+ {
+  "id": "dore-056",
+  "file": "056_Purgatorio_Canto-II_Angelo nocchiero.jpg",
+  "riquadro": [
+   2033,
+   258,
+   3643,
+   2229
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "II",
+  "soggetto": "Angelo nocchiero",
+  "corsivo": [
+   "Gridò: « Fa, fa che le ginocchia cali:",
+   "Ecco l'angel di Dio: piega le mani:",
+   "Omai vedrai di sì fatti officiali... »"
+  ],
+  "citazione": "Purg., II, 28-30",
+  "luogo": "pur-spiaggia"
+ },
+ {
+  "id": "dore-057",
+  "file": "057_Purgatorio_Canto-III_Scomunicati.jpg",
+  "riquadro": [
+   1951,
+   287,
+   3539,
+   2244
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "III",
+  "soggetto": "Scomunicati",
+  "corsivo": [
+   "E mentre ch'e' tenendo il viso basso",
+   "Esaminava del cammin la mente,",
+   "E io mirava suso intorno al sasso,",
+   "Da man sinistra m'apparì una gente",
+   "D'anime che movieno i piè ver noi,",
+   "E non parea, sì venivan lente."
+  ],
+  "citazione": "Purg., III, 55-60",
+  "luogo": "pur-scomunicati"
+ },
+ {
+  "id": "dore-058",
+  "file": "058_Purgatorio_Canto-IV_Neghittosi.jpg",
+  "riquadro": [
+   1996,
+   284,
+   3601,
+   2249
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "IV",
+  "soggetto": "Neghittosi",
+  "corsivo": [
+   "... ed ivi eran persone",
+   "Che si stavano a l'ombra dietro il sasso",
+   "Come l'uom per negghienza a star si pone."
+  ],
+  "citazione": "Purg., IV, 103-105",
+  "luogo": "pur-pigri"
+ },
+ {
+  "id": "dore-059",
+  "file": "059_Purgatorio_Canto-V_Altri neghittosi.jpg",
+  "riquadro": [
+   2031,
+   247,
+   3623,
+   2197
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "V",
+  "soggetto": "Altri neghittosi",
+  "corsivo": [
+   "« Questa gente che preme a noi è molta,",
+   "E vegnonti a pregar » disse il poeta:",
+   "« Però pur va, e in andando ascolta. »"
+  ],
+  "citazione": "Purg., V, 43-45",
+  "luogo": "pur-violenti"
+ },
+ {
+  "id": "dore-060",
+  "file": "060_Purgatorio_Canto-V_Pia de' Tolomei.jpg",
+  "riquadro": [
+   1946,
+   259,
+   3532,
+   2272
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "V",
+  "soggetto": "Pia de' Tolomei",
+  "corsivo": [
+   "« Ricorditi di me che son la Pia... »"
+  ],
+  "citazione": "Purg., V, 133",
+  "luogo": "pur-violenti"
+ },
+ {
+  "id": "dore-061",
+  "file": "061_Purgatorio_Canto-VII_Sordello riconosce Virgilio.jpg",
+  "riquadro": [
+   1901,
+   236,
+   3553,
+   2208
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "VII",
+  "soggetto": "Sordello riconosce Virgilio",
+  "corsivo": [
+   "« Per tutt'i cerchi del dolente regno »",
+   "Rispuose lui, « son io di qua venuto... »"
+  ],
+  "citazione": "Purg., VII, 22-23",
+  "luogo": "pur-valletta"
+ },
+ {
+  "id": "dore-062",
+  "file": "062_Purgatorio_Canto-VII_Valletta dei principi.jpg",
+  "riquadro": [
+   2053,
+   289,
+   3657,
+   2250
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "VII",
+  "soggetto": "Valletta dei principi",
+  "corsivo": [
+   "'Salve, Regina' in sul verde e 'n su' fiori,",
+   "Quindi seder cantando anime vidi,",
+   "Che per la valle non parean di fuori."
+  ],
+  "citazione": "Purg., VII, 82-84",
+  "luogo": "pur-valletta"
+ },
+ {
+  "id": "dore-063",
+  "file": "063_Purgatorio_Canto-VIII_Valletta dei principi, gli angeli difendono dal serpente.jpg",
+  "riquadro": [
+   2057,
+   241,
+   3659,
+   2243
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "VIII",
+  "soggetto": "Valletta dei principi, gli angeli difendono dal serpente",
+  "corsivo": [
+   "Sentendo fender l'aere a le verdi ali,",
+   "Fuggì 'l serpente, e li angeli dier volta,",
+   "Suso a le poste rivolando iguali."
+  ],
+  "citazione": "Purg., VIII, 106-108",
+  "luogo": "pur-valletta"
+ },
+ {
+  "id": "dore-064",
+  "file": "064_Purgatorio_Canto-IX_Dante sogna ed è traslato verso la porta del Purgatorio.jpg",
+  "riquadro": [
+   2056,
+   259,
+   3660,
+   2222
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "IX",
+  "soggetto": "Dante sogna ed è traslato verso la porta del Purgatorio",
+  "corsivo": [
+   "Ivi parea che ella e io ardesse:",
+   "E sì lo 'ncendio imaginato cosse,",
+   "Che convenne che 'l sonno si rompesse."
+  ],
+  "citazione": "Purg., IX, 31-33",
+  "luogo": "pur-valletta"
+ },
+ {
+  "id": "dore-065",
+  "file": "065_Purgatorio_Canto-IX_Angelo sulla porta del Purgatorio.jpg",
+  "riquadro": [
+   1998,
+   204,
+   3603,
+   2164
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "IX",
+  "soggetto": "Angelo sulla porta del Purgatorio",
+  "corsivo": [
+   "... Tal ne la faccia ch'io non lo soffersi..."
+  ],
+  "citazione": "Purg., IX, 81",
+  "luogo": "pur-porta"
+ },
+ {
+  "id": "dore-066",
+  "file": "066_Purgatorio_Canto-X_Cerchio dei superbi, pareti intagliate.jpg",
+  "riquadro": [
+   1979,
+   281,
+   3605,
+   2262
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "X",
+  "soggetto": "Cerchio dei superbi, pareti intagliate",
+  "corsivo": [
+   "La miserella intra tutti costoro",
+   "Parea dicer: « Segnor, fammi vendetta",
+   "Di mio figliuol ch'è morto, ond'io m'accoro. »"
+  ],
+  "citazione": "Purg., X, 82-84",
+  "luogo": "pur-c1"
+ },
+ {
+  "id": "dore-067",
+  "file": "067_Purgatorio_Canto-XI-XII_Cerchio dei superbi, macigni.jpg",
+  "riquadro": [
+   1968,
+   293,
+   3583,
+   2311
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XI-XII",
+  "soggetto": "Cerchio dei superbi, macigni",
+  "corsivo": [
+   "Di pari, come buoi che vanno a giogo,",
+   "M'andava io con quell'anima carca,",
+   "Fin che 'l sofferse il dolce pedagogo..."
+  ],
+  "citazione": "Purg., XII, 1-3",
+  "luogo": "pur-c1"
+ },
+ {
+  "id": "dore-068",
+  "file": "068_Purgatorio_Canto-XI-XII_Cerchio dei superbi, superbia punita sul pavimento.jpg",
+  "riquadro": [
+   1989,
+   237,
+   3601,
+   2209
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XI-XII",
+  "soggetto": "Cerchio dei superbi, superbia punita sul pavimento",
+  "corsivo": [
+   "O folle Aragne, sì vedea io te",
+   "Già mezza ragna, trista in su li stracci",
+   "De l'opera che mal per te si fe'."
+  ],
+  "citazione": "Purg., XII, 43-45",
+  "luogo": "pur-c1"
+ },
+ {
+  "id": "dore-069",
+  "file": "069_Purgatorio_Canto-XIII_Cerchio degli invidiosi.jpg",
+  "riquadro": [
+   2031,
+   289,
+   3621,
+   2279
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XIII",
+  "soggetto": "Cerchio degli invidiosi",
+  "corsivo": [
+   "... « Chi t'ha dunque condotto",
+   "Qua su tra noi, se giù ritornar credi? »"
+  ],
+  "citazione": "Purg., XIII, 139-140",
+  "luogo": "pur-c2"
+ },
+ {
+  "id": "dore-070",
+  "file": "070_Purgatorio_Canto-XV_Cerchio degli iracondi, il martirio di Santo Stefano.jpg",
+  "riquadro": [
+   2005,
+   282,
+   3602,
+   2241
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XV",
+  "soggetto": "Cerchio degli iracondi, il martirio di Santo Stefano",
+  "corsivo": [
+   "Poi vidi genti accese in foco d'ira",
+   "Con pietre un giovinetto ancider, forte",
+   "Gridando a sé pur: « Martira, martira! »"
+  ],
+  "citazione": "Purg., XV, 106-108",
+  "luogo": "pur-c3"
+ },
+ {
+  "id": "dore-071",
+  "file": "071_Purgatorio_Canto-XVI_Cerchio degli iracondi, Marco Lombardo.jpg",
+  "riquadro": [
+   2012,
+   278,
+   3605,
+   2271
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XVI",
+  "soggetto": "Cerchio degli iracondi, Marco Lombardo",
+  "corsivo": [
+   "« Or tu chi se' che 'l nostro fummo fendi,",
+   "E di noi parli pur come se tue",
+   "Partissi ancor lo tempo per calendi? »"
+  ],
+  "citazione": "Purg., XVI, 25-27",
+  "luogo": "pur-c3"
+ },
+ {
+  "id": "dore-072",
+  "file": "072_Purgatorio_Canto-XIX_Cerchio degli accidiosi, l'angelo della sollecitudine.jpg",
+  "riquadro": [
+   1987,
+   342,
+   3588,
+   2314
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XIX",
+  "soggetto": "Cerchio degli accidiosi, l'angelo della sollecitudine",
+  "corsivo": [
+   "« Che hai che pur inver la terra guati? »",
+   "La guida mia incominciò a dirmi,",
+   "Poco amendue da l'angel sormontati."
+  ],
+  "citazione": "Purg., XIX, 52-54",
+  "luogo": "pur-c4"
+ },
+ {
+  "id": "dore-073",
+  "file": "073_Purgatorio_Canto-XIX-XX_Cerchio degli avari e prodighi.jpg",
+  "riquadro": [
+   2040,
+   313,
+   3679,
+   2312
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XIX-XX",
+  "soggetto": "Cerchio degli avari e prodighi",
+  "corsivo": [
+   "« Drizza le gambe, levati su, frate! »",
+   "Rispuose; « non errar: conservo sono",
+   "Teco e con li altri ad una podestate... »"
+  ],
+  "citazione": "Purg., XIX, 133-135",
+  "luogo": "pur-c5"
+ },
+ {
+  "id": "dore-074",
+  "file": "074_Purgatorio_Canto-XXIII_Cerchio dei golosi, dopo l'incontro con Stazio.jpg",
+  "riquadro": [
+   1986,
+   269,
+   3586,
+   2271
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XXIII",
+  "soggetto": "Cerchio dei golosi, dopo l'incontro con Stazio",
+  "corsivo": [
+   "« ... e chi son quelle",
+   "Due anime che là ti fanno scorta:",
+   "Non rimaner che tu non mi favelle! »"
+  ],
+  "citazione": "Purg., XXIII, 52-54",
+  "luogo": "pur-c6"
+ },
+ {
+  "id": "dore-075",
+  "file": "075_Purgatorio_Canto-XXIV_Incontro con Bonagiunta.jpg",
+  "riquadro": [
+   2012,
+   269,
+   3617,
+   2249
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XXIV",
+  "soggetto": "Incontro con Bonagiunta",
+  "corsivo": [
+   "E l'ombre, che parean cose rimorte,",
+   "Per le fosse de li occhi ammirazione",
+   "Traean di me, di mio vivere accorte."
+  ],
+  "citazione": "Purg., XXIV, 4-6",
+  "luogo": "pur-c6"
+ },
+ {
+  "id": "dore-076",
+  "file": "076_Purgatorio_Canto-XXIV_Albero purgatoriale.jpg",
+  "riquadro": [
+   1888,
+   293,
+   3501,
+   2275
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XXIV",
+  "soggetto": "Albero purgatoriale",
+  "corsivo": [
+   "E noi venimmo al grande arbore adesso,",
+   "Che tanti prieghi e lagrime rifiuta."
+  ],
+  "citazione": "Purg., XXIV, 113-114",
+  "luogo": "pur-c6"
+ },
+ {
+  "id": "dore-077",
+  "file": "077_Purgatorio_Canto-XXV_Salita all'ultimo cerchio dei lussuriosi.jpg",
+  "riquadro": [
+   1943,
+   305,
+   3534,
+   2267
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XXV",
+  "soggetto": "Salita all'ultimo cerchio dei lussuriosi",
+  "corsivo": [
+   "Quivi la ripa fiamma in fuor balestra,",
+   "E la cornice spira fiato in suso",
+   "Che la reflette e via da lei sequestra..."
+  ],
+  "citazione": "Purg., XXV, 112-114",
+  "luogo": "pur-c7"
+ },
+ {
+  "id": "dore-078",
+  "file": "078_Purgatorio_Canto-XXV_cerchio dei lussuriosi.jpg",
+  "riquadro": [
+   2002,
+   249,
+   3580,
+   2200
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XXV",
+  "soggetto": "cerchio dei lussuriosi",
+  "corsivo": [
+   "'Summe Deus clementie' nel seno",
+   "Al grande ardore allora udi' cantando,",
+   "Che di volger mi fe' caler non meno..."
+  ],
+  "citazione": "Purg., XXV, 121-123",
+  "luogo": "pur-c7"
+ },
+ {
+  "id": "dore-079",
+  "file": "079_Purgatorio_Canto-XXVII_ultimo sogno di Dante.jpg",
+  "riquadro": [
+   1903,
+   242,
+   3473,
+   2199
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XXVII",
+  "soggetto": "ultimo sogno di Dante",
+  "corsivo": [
+   "Giovane e bella in sogno mi parea",
+   "Donna vedere andar per una landa",
+   "Cogliendo fiori..."
+  ],
+  "citazione": "Purg., XXVII, 97-99",
+  "luogo": "pur-c7"
+ },
+ {
+  "id": "dore-080",
+  "file": "080_Purgatorio_Canto-XXVIII_Dante nell'Eden.jpg",
+  "riquadro": [
+   2006,
+   265,
+   3578,
+   2217
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XXVIII",
+  "soggetto": "Dante nell'Eden",
+  "corsivo": [
+   "Già m'avean trasportato i lenti passi",
+   "Dentro a la selva antica tanto ch'io",
+   "Non potea rivedere ond'io mi 'ntrassi..."
+  ],
+  "citazione": "Purg., XXVIII, 22-24",
+  "luogo": "pur-eden"
+ },
+ {
+  "id": "dore-081",
+  "file": "081_Purgatorio_Canto-XXIX_Processione allegorica.jpg",
+  "riquadro": [
+   1908,
+   271,
+   3492,
+   2229
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XXIX",
+  "soggetto": "Processione allegorica",
+  "corsivo": [
+   "Sotto così bel ciel com'io diviso,",
+   "Ventiquattro seniori, a due a due,",
+   "Coronati venien di fiordaliso."
+  ],
+  "citazione": "Purg., XXIX, 82-84",
+  "luogo": "pur-eden"
+ },
+ {
+  "id": "dore-082",
+  "file": "082_Purgatorio_Canto-XXXI_Dante battezzato dopo i rimproveri di Beatrice.jpg",
+  "riquadro": [
+   1958,
+   247,
+   3518,
+   2206
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XXXI",
+  "soggetto": "Dante battezzato dopo i rimproveri di Beatrice",
+  "corsivo": [
+   "La bella donna ne le braccia aprissi,",
+   "Abbracciommi la testa e mi sommerse",
+   "Ove convenne ch'io l'acqua inghiottissi."
+  ],
+  "citazione": "Purg., XXXI, 100-102",
+  "luogo": "pur-eden"
+ },
+ {
+  "id": "dore-083",
+  "file": "083_Purgatorio_Canto-XXXII_Allegoria della decadenza della Chiesa, il gigante.jpg",
+  "riquadro": [
+   1983,
+   250,
+   3560,
+   2206
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XXXII",
+  "soggetto": "Allegoria della decadenza della Chiesa, il gigante",
+  "corsivo": [
+   "E come perché non li fosse tolta,",
+   "Vidi di costa a lei dritto un gigante;",
+   "E baciavansi inseme alcuna volta."
+  ],
+  "citazione": "Purg., XXXII, 151-153",
+  "luogo": "pur-eden"
+ },
+ {
+  "id": "dore-084",
+  "file": "084_Purgatorio_Canto-XXXIII_Dante beve dal secondo fiume.jpg",
+  "riquadro": [
+   1996,
+   250,
+   3577,
+   2210
+  ],
+  "rotazione": 0,
+  "cantica": "Purgatorio",
+  "canto_file": "XXXIII",
+  "soggetto": "Dante beve dal secondo fiume",
+  "corsivo": [
+   "S'io avesse, lettor, più lungo spazio",
+   "Da scrivere, i' pur canterei 'n parte",
+   "Lo dolce ber che mai non m'avria sazio..."
+  ],
+  "citazione": "Purg., XXXIII, 136-138",
+  "luogo": "pur-eden"
+ },
+ {
+  "id": "dore-085",
+  "file": "085_Paradiso_Canto-III_Cielo della Luna, Piccarda Donati.jpg",
+  "riquadro": [
+   2022,
+   261,
+   3612,
+   2234
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "III",
+  "soggetto": "Cielo della Luna, Piccarda Donati",
+  "corsivo": [
+   "Tali vid'io più facce a parlar pronte..."
+  ],
+  "citazione": "Par., III, 16",
+  "luogo": "par-luna"
+ },
+ {
+  "id": "dore-086",
+  "file": "086_Paradiso_Canto-V_Cielo di Mercurio, spiriti attivi.jpg",
+  "riquadro": [
+   2095,
+   257,
+   3855,
+   2232
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "V",
+  "soggetto": "Cielo di Mercurio, spiriti attivi",
+  "corsivo": [
+   "Sì vid'io ben più di mille splendori",
+   "Trarsi ver noi..."
+  ],
+  "citazione": "Par., V, 103-104",
+  "luogo": "par-mercurio"
+ },
+ {
+  "id": "dore-087",
+  "file": "087_Paradiso_Canto-VII_Cielo di Venere, Carlo Martello.jpg",
+  "riquadro": [
+   2091,
+   284,
+   3695,
+   2256
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "VII",
+  "soggetto": "Cielo di Venere, Carlo Martello",
+  "corsivo": [
+   "Quella sinistra riva che si lava",
+   "Di Rodano, poi ch'è misto con Sorga,",
+   "Per suo segnore a tempo m'aspettava..."
+  ],
+  "citazione": "Par., VIII, 58-60",
+  "luogo": "par-venere"
+ },
+ {
+  "id": "dore-088",
+  "file": "088_Paradiso_Canto-XIV_Cielo del Sole, salita al Cielo quinto di Marte.jpg",
+  "riquadro": [
+   2047,
+   292,
+   3621,
+   2247
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "XIV",
+  "soggetto": "Cielo del Sole, salita al Cielo quinto di Marte",
+  "corsivo": [
+   "... e vidimi translato",
+   "Sol con mia donna in più alta salute."
+  ],
+  "citazione": "Par., XIV, 83-84",
+  "luogo": "par-marte"
+ },
+ {
+  "id": "dore-089",
+  "file": "089_Paradiso_Canto-XIV_La croce di Marte.jpg",
+  "riquadro": [
+   2025,
+   293,
+   3611,
+   2233
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "XIV",
+  "soggetto": "La croce di Marte",
+  "corsivo": [
+   "... 'n quella croce lampeggiava Cristo",
+   "Sì ch'io non so trovare essemplo degno..."
+  ],
+  "citazione": "Par., XIV, 104-105",
+  "luogo": "par-marte"
+ },
+ {
+  "id": "dore-090",
+  "file": "090_Paradiso_Canto-XVI_Cacciaguida.jpg",
+  "riquadro": [
+   2063,
+   317,
+   3660,
+   2271
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "XVI",
+  "soggetto": "Cacciaguida",
+  "corsivo": [
+   "Ma conveniesi a quella pietra scema",
+   "Che guarda il ponte che Fiorenza fesse",
+   "Vittima ne la sua pace postrema."
+  ],
+  "citazione": "Par., XVI, 145-147",
+  "luogo": "par-marte"
+ },
+ {
+  "id": "dore-091",
+  "file": "091_Paradiso_Canto-XVIII_Ascesa al sesto cielo di Giove.jpg",
+  "riquadro": [
+   2015,
+   278,
+   3613,
+   2242
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "XVIII",
+  "soggetto": "Ascesa al sesto cielo di Giove",
+  "corsivo": [
+   "O diva Pegasea che li 'ngegni",
+   "Fai gloriosi e rendili longevi,",
+   "Ed essi teco le cittadi e' regni,",
+   "Illustrami di te, sì ch'io rilevi",
+   "Le lor figure com'io l'ho concette..."
+  ],
+  "citazione": "Par., XVIII, 82-86",
+  "luogo": "par-giove"
+ },
+ {
+  "id": "dore-092",
+  "file": "092_Paradiso_Canto-XIX_L'aquila di Giove.jpg",
+  "riquadro": [
+   1916,
+   270,
+   3519,
+   2236
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "XIX",
+  "soggetto": "L'aquila di Giove",
+  "corsivo": [
+   "Parea dinanzi a me con l'ali aperte",
+   "La bella image che nel dolce frui",
+   "Liete facevan l'anime conserte."
+  ],
+  "citazione": "Par., XIX, 1-3",
+  "luogo": "par-giove"
+ },
+ {
+  "id": "dore-093",
+  "file": "093_Paradiso_Canto-XX_Canto degli spiriti che formano l'aquila di Giove.jpg",
+  "riquadro": [
+   2012,
+   304,
+   3586,
+   2251
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "XX",
+  "soggetto": "Canto degli spiriti che formano l'aquila di Giove",
+  "corsivo": [
+   "... tutte quelle vive luci,",
+   "Vie più lucendo, cominciaron canti",
+   "Da mia memoria labili e caduci."
+  ],
+  "citazione": "Par., XX, 10-12",
+  "luogo": "par-giove"
+ },
+ {
+  "id": "dore-094",
+  "file": "094_Paradiso_Canto-XXI_Cielo di Saturno, scalinata verso l'Empireo.jpg",
+  "riquadro": [
+   1991,
+   298,
+   3566,
+   2245
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "XXI",
+  "soggetto": "Cielo di Saturno, scalinata verso l'Empireo",
+  "corsivo": [
+   "Tal modo parve a me che quivi fosse",
+   "In quello sfavillar che 'nsieme venne,",
+   "Sì come in certo grado si percosse."
+  ],
+  "citazione": "Par., XXI, 40-42",
+  "luogo": "par-saturno"
+ },
+ {
+  "id": "dore-095",
+  "file": "095_Paradiso_Canto-XXIV-XXVI_Cielo delle stelle fisse, Dante interrogato intorno alle virtù teologali.jpg",
+  "riquadro": [
+   1965,
+   247,
+   3522,
+   2215
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "XXIV-XXVI",
+  "soggetto": "Cielo delle stelle fisse, Dante interrogato intorno alle virtù teologali",
+  "corsivo": [
+   "Comincia dunque; e dì ove s'appunta",
+   "L'anima tua, e fa ragion che sia",
+   "La vista in te smarrita e non defunta..."
+  ],
+  "citazione": "Par., XXVI, 7-9",
+  "luogo": "par-stelle"
+ },
+ {
+  "id": "dore-096",
+  "file": "096_Paradiso_Canto-XXVII_Ascesa al Primo Mobile.jpg",
+  "riquadro": [
+   1967,
+   265,
+   3545,
+   2252
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "XXVII",
+  "soggetto": "Ascesa al Primo Mobile",
+  "corsivo": [
+   "« Al Padre, al figlio, a lo Spirito Santo »",
+   "Cominciò « gloria! » tutto il paradiso,",
+   "Sì che m'inebriava il dolce canto."
+  ],
+  "citazione": "Par., XXVII, 1-3",
+  "luogo": "par-stelle"
+ },
+ {
+  "id": "dore-097",
+  "file": "097_Paradiso_Canto-XXVIII_Primo Mobile.jpg",
+  "riquadro": [
+   1975,
+   253,
+   3720,
+   2237
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "XXVIII",
+  "soggetto": "Primo Mobile",
+  "corsivo": [
+   "Non altrimenti ferro disfavilla",
+   "Che bolle, come i cerchi sfavillaro."
+  ],
+  "citazione": "Par., XXVIII, 89-90",
+  "luogo": "par-primo-mobile"
+ },
+ {
+  "id": "dore-098",
+  "file": "098_Paradiso_Canto-XXX-XXXI_La candida rosa.jpg",
+  "riquadro": [
+   2025,
+   298,
+   3802,
+   2280
+  ],
+  "rotazione": 0,
+  "cantica": "Paradiso",
+  "canto_file": "XXX-XXXI",
+  "soggetto": "La candida rosa",
+  "corsivo": [
+   "In forma dunque di candida rosa",
+   "Mi si mostrava la milizia santa",
+   "Che nel suo sangue Cristo fece sposa..."
+  ],
+  "citazione": "Par., XXXI, 1-3",
+  "luogo": "par-empireo"
+ }
+]

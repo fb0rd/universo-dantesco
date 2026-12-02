@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'universo di Dante</title>
+<link rel="stylesheet" href="css/stile.css?v=20261202e">
+</head>
+<body class="in-copertina">
+
+<div id="fondale" aria-hidden="true"></div>
+
+<main id="palcoscenico" aria-live="polite"></main>
+
+<!-- Segnalibro -->
+<nav id="segnalibro" class="interfaccia" aria-label="Dove sei">
+  <button class="voce" data-va="universo"><span class="capolettera">L</span>'universo di Dante</button>
+  <span class="separatore" aria-hidden="true">›</span>
+  <span id="voce-regno" class="voce"></span>
+  <span id="viste" hidden>
+    <span class="separatore" aria-hidden="true">·</span>
+    <button class="vista" data-vista="inferno-pianta">Pianta</button>
+    <button class="vista" data-vista="inferno-sezione">Veduta interna</button>
+  </span>
+  <span class="separatore separatore-luogo" aria-hidden="true">›</span>
+  <button id="voce-luogo" class="voce" title="Apri la pagina del luogo"></button>
+</nav>
+
+<!-- Il viaggio: tempo e «portami al canto» -->
+<div id="viaggio" class="interfaccia">
+  <div id="quadrante" class="medaglione" aria-live="polite">
+    <span class="astro" aria-hidden="true">☉</span>
+    <span class="testo"><span class="giorno"></span><span class="ora"></span></span>
+  </div>
+  <div class="navigacanti">
+    <button id="canto-prec" title="Canto precedente" aria-label="Canto precedente">‹</button>
+    <button id="canto-attuale" title="Portami al canto…">Inf. I</button>
+    <button id="canto-succ" title="Canto successivo" aria-label="Canto successivo">›</button>
+  </div>
+  <button id="morale" class="medaglione-testo" hidden title="Dove si trova il canto nell'ordinamento morale dell'Inferno (Caetani, tav. II)">Ordinamento morale</button>
+  <div id="scelta" hidden>
+    <div class="schede"></div>
+    <div class="numeri"></div>
+  </div>
+</div>
+
+<!-- Pagina: l'incisione di Doré a tutto schermo (o, dove manca, la tavola di Caetani), con le notizie attorno -->
+<div id="pagina" hidden role="dialog" aria-label="Il luogo e la sua incisione">
+  <header class="testata"><h2 class="titolo"></h2><p class="regno"></p></header>
+  <div class="notizie"></div>
+  <figure class="incisione"><div id="dore-visore"></div></figure>
+  <div class="destra"><div class="corsivo"></div></div>
+  <div class="piede">
+    <button id="pagina-vista" hidden></button>
+    <div class="scorri"><button id="pagina-prec" aria-label="Pagina precedente">‹</button><span class="conta"></span><button id="pagina-succ" aria-label="Pagina successiva">›</button></div>
+  </div>
+  <button id="pagina-chiudi" aria-label="Torna alla tavola" title="Torna alla tavola (Esc)">×</button>
+</div>
+
+<!-- Annuncio di un luogo raggiunto o di un momento del cammino -->
+<div id="annuncio" class="interfaccia" aria-live="polite"></div>
+
+<!-- Velo bianco dell'apertura -->
+<div id="velo" aria-hidden="true"></div>
+
+<!-- Comandi -->
+<!-- Il viaggio in 3D -->
+<div id="tre" hidden aria-label="L'universo in tre dimensioni">
+  <div class="tela"></div>
+  <div class="tre-etichette" aria-hidden="true"></div>
+  <div class="tre-nome" hidden></div>
+  <div class="tre-comandi interfaccia">
+    <label class="taglio">Sezione <input id="taglio" type="range" min="0" max="180" value="0"></label>
+    <button id="scoperchia" class="invito" title="Togli la volta di Gerusalemme e guarda dentro l'Inferno">Scoperchia</button>
+    <button id="capovolgi" title="Capovolgi il mondo: l'Inferno o il Purgatorio in alto">Capovolgi</button>
+    <button id="nomi" aria-pressed="true" title="Mostra o nascondi i nomi dei luoghi">Nomi</button>
+    <span class="aiuto">trascina per girare · rotella per avvicinarti · frecce</span>
+    <button id="tre-chiudi" title="Torna alle tavole (Esc)">Torna alle tavole</button>
+  </div>
+</div>
+
+<div id="comandi" class="interfaccia">
+  <button id="tre-d" title="Esplora l'universo di Dante in tre dimensioni"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5 3.5 7.2v9.6l8.5 4.7 8.5-4.7V7.2Z M3.5 7.2 12 12l8.5-4.8 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="apri">Esplora in 3D</span><span class="chiudi">Chiudi il 3D</span></button>
+  <button id="adatta" title="Adatta la tavola allo schermo" aria-label="Adatta la tavola allo schermo">⌂</button>
+  <button id="ripeti-capriola" hidden title="Ripeti la capriola" aria-label="Ripeti la capriola">↻</button>
+  <button id="indietro" title="Indietro (Esc)" aria-label="Indietro">←</button>
+</div>
+
+
+<script src="lib/openseadragon/openseadragon.min.js"></script>
+<script src="js/figure.js?v=20261202e"></script>
+<script src="js/app.js?v=20261202e"></script>
+</body>
+</html>

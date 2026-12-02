@@ -1,0 +1,51 @@
+{
+ "_nota": "Cammino e tempo del viaggio secondo la cronologia di Poletto (decisione del docente, 28/11/2026). 'ora' in ore decimali dell'emisfero in cui si trova Dante. Le coordinate sulle tavole ('punti') si compilano nella fase 3. Le date dal 9 al 14 aprile sono contate a partire dall'8 aprile di Poletto.",
+ "giorni": {
+  "ven": "Venerdì santo · 8 aprile 1300",
+  "sab": "Sabato santo · 9 aprile 1300",
+  "dom": "Domenica di Pasqua · 10 aprile 1300",
+  "lun": "Lunedì dopo Pasqua · 11 aprile 1300",
+  "mar": "Martedì dopo Pasqua · 12 aprile 1300",
+  "mer": "Mercoledì dopo Pasqua · 13 aprile 1300",
+  "gio": "Giovedì dopo Pasqua · 14 aprile 1300"
+ },
+ "guide": [
+  {"id":"virgilio","nome":"Dante e Virgilio","da":"Inf., I","a":"Purg., XXI","fonte":"Costa 43"},
+  {"id":"virgilio-stazio","nome":"Dante, Virgilio e Stazio","da":"Purg., XXI","a":"Purg., XXX","fonte":"Costa 496, 504"},
+  {"id":"beatrice","nome":"Dante e Beatrice","da":"Purg., XXX","a":"Par., XXXI","fonte":"Costa 571"},
+  {"id":"bernardo","nome":"Dante e san Bernardo","da":"Par., XXXI","a":"Par., XXXIII","fonte":"Costa 877"}
+ ],
+ "tappe": [
+  {"id":"t-selva","luogo":"inf-selva","rif":"Inf., I","giorno":"ven","ora":null,"tempo":"notte di plenilunio, poi la giornata al colle","guida":null,"fonte":"Pol. II 236; Pol. I 196"},
+  {"id":"t-inizio","luogo":"inf-selva","rif":"Inf., II, 1","giorno":"ven","ora":18,"tempo":"sera","guida":"virgilio","fonte":"Pol. I 196"},
+  {"id":"t-inf-c4","luogo":"inf-c4","rif":"Inf., VII, 98","giorno":"sab","ora":0.5,"tempo":"passata la mezzanotte","guida":"virgilio","fonte":"Pol. I 196"},
+  {"id":"t-inf-c6","luogo":"inf-c6","rif":"Inf., XI, 113","giorno":"sab","ora":3,"tempo":"circa le tre","guida":"virgilio","fonte":"Pol. I 196"},
+  {"id":"t-b4","luogo":"inf-b4","rif":"Inf., XX, 124","giorno":"sab","ora":7,"tempo":"circa le sette del mattino","guida":"virgilio","fonte":"Pol. I 196"},
+  {"id":"t-b9","luogo":"inf-b9","rif":"Inf., XXIX, 10","giorno":"sab","ora":12.5,"tempo":"di poco passato il mezzodì","guida":"virgilio","fonte":"Pol. I 773"},
+  {"id":"t-centro","luogo":"inf-giudecca","rif":"Inf., XXXIV, 68","giorno":"sab","ora":18,"tempo":"sera: tutto l'Inferno è veduto","guida":"virgilio","fonte":"Pol. I 777"},
+  {"id":"t-capovolta","luogo":"inf-burella","rif":"Inf., XXXIV, 96","giorno":"dom","ora":7.5,"tempo":"«mezza terza»: oltre il centro l'emisfero cambia e il tempo si capovolge","guida":"virgilio","evento":"capovolta","fonte":"Pol. I 777; Costa 310"},
+  {"id":"t-burella","luogo":"inf-burella","rif":"Inf., XXXIV","giorno":"dom","ora":null,"tempo":"salita per la burella: tutto il giorno di Pasqua e la notte","guida":"virgilio","fonte":"Pol. I 778"},
+  {"id":"t-arrivo","luogo":"pur-spiaggia","rif":"Purg., I, 19-21","giorno":"lun","ora":3,"tempo":"prima dell'alba","guida":"virgilio","fonte":"Pol. I 778; Pol. II 39"},
+  {"id":"t-alba","luogo":"pur-spiaggia","rif":"Purg., II, 1","giorno":"lun","ora":6,"tempo":"il sole sull'orizzonte","guida":"virgilio","fonte":"Pol. II 39"},
+  {"id":"t-manfredi","luogo":"pur-scomunicati","rif":"Purg., IV, 15","giorno":"lun","ora":9,"tempo":"il sole a cinquanta gradi","guida":"virgilio","fonte":"Costa 343"},
+  {"id":"t-mezzodi-1","luogo":"pur-pigri","rif":"Purg., IV, 137-139","giorno":"lun","ora":12,"tempo":"mezzodì","guida":"virgilio","fonte":"Pol. II 107"},
+  {"id":"t-sordello","luogo":"pur-violenti","rif":"Purg., VI","giorno":"lun","ora":15,"tempo":"circa le tre del pomeriggio","guida":"virgilio","fonte":"Pol. II 139"},
+  {"id":"t-sosta-1","luogo":"pur-valletta","rif":"Purg., VIII","giorno":"lun","ora":19,"tempo":"sera: prima sosta notturna nella valletta","guida":"virgilio","evento":"sosta","fonte":"Pol. II 163; Costa 377"},
+  {"id":"t-porta","luogo":"pur-porta","rif":"Purg., IX, 44","giorno":"mar","ora":8,"tempo":"le otto del mattino","guida":"virgilio","evento":"salto","fonte":"Pol. II 214"},
+  {"id":"t-c1","luogo":"pur-c1","rif":"Purg., XII, 81","giorno":"mar","ora":12,"tempo":"mezzodì","guida":"virgilio","fonte":"Pol. II 297"},
+  {"id":"t-c2","luogo":"pur-c2","rif":"Purg., XV, 1-6","giorno":"mar","ora":15,"tempo":"circa le tre del pomeriggio","guida":"virgilio","fonte":"Pol. II 354"},
+  {"id":"t-sosta-2","luogo":"pur-c4","rif":"Purg., XVII, 70","giorno":"mar","ora":18,"tempo":"tramonto: seconda sosta notturna","guida":"virgilio","evento":"sosta","fonte":"Pol. II 439"},
+  {"id":"t-mezzanotte","luogo":"pur-c4","rif":"Purg., XVIII, 76","giorno":"mar","ora":24,"tempo":"verso la mezzanotte","guida":"virgilio","fonte":"Pol. II 439"},
+  {"id":"t-sogno-2","luogo":"pur-c4","rif":"Purg., XIX, 1","giorno":"mer","ora":5,"tempo":"poco prima dell'alba","guida":"virgilio","fonte":"Costa 476"},
+  {"id":"t-stazio","luogo":"pur-c5","rif":"Purg., XXI","giorno":"mer","ora":null,"tempo":"","guida":"virgilio-stazio","fonte":"Costa 496"},
+  {"id":"t-c6","luogo":"pur-c6","rif":"Purg., XXII, 118","giorno":"mer","ora":10.5,"tempo":"la quinta ora del giorno","guida":"virgilio-stazio","fonte":"Costa 510"},
+  {"id":"t-c7","luogo":"pur-c7","rif":"Purg., XXV, 1-3","giorno":"mer","ora":14,"tempo":"primo pomeriggio","guida":"virgilio-stazio","fonte":"Costa 529"},
+  {"id":"t-sosta-3","luogo":"pur-c7","rif":"Purg., XXVII, 1-5","giorno":"mer","ora":18,"tempo":"tramonto: terza sosta notturna, sulla scala","guida":"virgilio-stazio","evento":"sosta","fonte":"Costa 547"},
+  {"id":"t-eden","luogo":"pur-eden","rif":"Purg., XXVII, 133","giorno":"gio","ora":6,"tempo":"mattino","guida":"virgilio-stazio","fonte":"Pol. II 139"},
+  {"id":"t-beatrice","luogo":"pur-eden","rif":"Purg., XXX","giorno":"gio","ora":null,"tempo":"","guida":"beatrice","fonte":"Costa 571"},
+  {"id":"t-fine-purg","luogo":"pur-eden","rif":"Purg., XXXIII, 103-104","giorno":"gio","ora":12,"tempo":"mezzodì","guida":"beatrice","fonte":"Pol. II 773"},
+  {"id":"t-ascesa","luogo":"par-ascesa","rif":"Par., I, 43-44","giorno":"gio","ora":12,"tempo":"mezzodì: il quadrante si ferma","guida":"beatrice","evento":"tempo-fermo","fonte":"Pol. III 40-41"},
+  {"id":"t-primo-mobile","luogo":"par-primo-mobile","rif":"Par., XXVII","giorno":null,"ora":null,"tempo":"fuori dal tempo","guida":"beatrice","evento":"tempo-spento","fonte":"Costa 842"},
+  {"id":"t-bernardo","luogo":"par-empireo","rif":"Par., XXXI","giorno":null,"ora":null,"tempo":"","guida":"bernardo","fonte":"Costa 877"}
+ ]
+}
