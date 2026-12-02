@@ -306,3 +306,115 @@ body.in-3d .segnaposto .freccia, body.in-3d .segnaposto * { animation: none !imp
 #tre.carica::after { content: "Scolpisco la roccia…"; position: absolute; inset: 0; display: grid; place-items: center;
   font-style: italic; font-size: 1.3em; color: var(--inchiostro); opacity: .7; }
 body.in-3d #viaggio, body.in-3d #annuncio { visibility: hidden; }
+
+/* ---------- Il fondo dell'Inferno, da vicino (cocito.js) ---------- */
+#tre .velo-nero { position: absolute; inset: 0; z-index: 4; background: #0b0e12; opacity: 0; pointer-events: none; transition: opacity .7s var(--lento); }
+#tre .velo-nero.pieno { opacity: 1; }
+#tre .velo-nero.subito { transition: none; }
+#tre.in-cocito { background: #11161c; }
+#tre.in-cocito .tre-comandi, #tre.in-cocito .tre-etichette, #tre.in-cocito .tre-nome { display: none; }
+#tre.carica-cocito::after { content: "Scendo nel pozzo…"; position: absolute; inset: 0; z-index: 5; display: grid; place-items: center;
+  font-style: italic; font-size: 1.3em; color: var(--carta); opacity: .8; }
+.tre-etichetta.porta { pointer-events: auto; cursor: pointer; color: var(--rosso); box-shadow: 0 0 0 1.5px var(--rosso), 0 1px 3px rgba(40,25,15,.28); }
+.tre-etichetta.porta:hover { background: var(--rosso); color: var(--carta); }
+.cocito[hidden] { display: none; }
+.cocito .cocito-etichette { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.cocito .cocito-nome { background: rgba(241,232,214,.78); }
+.cocito .cocito-nome.zona { font-size: 15px; color: var(--rosso); background: rgba(241,232,214,.66); }
+.cocito .cocito-nome.grande { font-size: 15.5px; color: var(--rosso); }
+.cocito-cartiglio { position: absolute; top: 14px; left: 18px; z-index: 2; max-width: min(380px, 44vw); padding: .7em 1.1em .8em;
+  background: rgba(241,232,214,.92); border-radius: 3px; box-shadow: 0 2px 10px rgba(0,0,0,.45), inset 0 0 0 1px rgba(201,164,92,.6); }
+.cocito-cartiglio p { margin: 0; }
+.cocito-cartiglio .canto { font-variant: small-caps; letter-spacing: .08em; color: #7a5a3a; font-size: 13px; }
+.cocito-cartiglio .nome { margin: .1em 0 .15em; font-family: var(--rubrica); font-weight: var(--peso-rubrica); color: var(--rosso); font-size: clamp(22px, 2vw, 30px); line-height: 1.1; }
+.cocito-cartiglio .colpa { font-style: italic; }
+.cocito-cartiglio .persone { font-size: 14px; opacity: .85; margin-top: .2em; }
+.cocito-cartiglio .versi { font-style: italic; margin-top: .55em; font-size: 15px; }
+.cocito-cartiglio .versi:empty, .cocito-cartiglio .colpa:empty, .cocito-cartiglio .citazione:empty { display: none; }
+.cocito-cartiglio .citazione { color: var(--rosso); font-size: 12.5px; letter-spacing: .05em; }
+.cocito-tappe { position: absolute; left: 18px; bottom: 16px; z-index: 2; max-width: calc(100vw - 250px); display: flex; align-items: center; gap: 4px;
+  padding: .3em .5em; border-radius: 24px; background: rgba(241,232,214,.92); box-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.cocito-tappe .prec, .cocito-tappe .succ { width: 40px; height: 40px; font-size: 28px; line-height: 1; color: var(--rosso); }
+.cocito-tappe button:disabled { opacity: .25; cursor: default; }
+.cocito-tappe .punti { display: flex; gap: 3px; }
+.cocito-tappe .punti { overflow-x: auto; scrollbar-width: none; }
+.cocito-tappe .punti button { flex: none; height: 32px; padding: 0 .6em; border-radius: 16px; font-style: italic;
+  font-size: 14px; color: var(--inchiostro); opacity: .6; white-space: nowrap; }
+.cocito-tappe .punti button:hover { opacity: 1; background: rgba(201,164,92,.25); }
+.cocito-tappe .punti button.qui { opacity: 1; background: var(--rosso); color: var(--carta); }
+.cocito-azioni { position: absolute; top: 14px; right: 18px; z-index: 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 52vw; }
+.cocito-azioni button { padding: .45em 1em; border-radius: 20px; background: rgba(241,232,214,.92); box-shadow: 0 2px 8px rgba(0,0,0,.4);
+  font-style: italic; color: var(--inchiostro); font-size: 14.5px; }
+.cocito-azioni button:hover { color: var(--rosso); }
+.cocito-azioni button[hidden] { display: none; }
+.cocito-azioni .tavole { background: var(--rosso); color: var(--carta); font-style: normal; font-family: var(--rubrica); font-weight: var(--peso-rubrica); }
+.cocito-azioni .tavole:hover { background: #8e1a12; color: var(--carta); }
+.cocito-azioni .nomi[aria-pressed="true"] { color: var(--rosso); }
+.cocito .cocito-velo { position: absolute; inset: 0; z-index: 3; background: #0b0e12; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.cocito .cocito-velo.pieno { opacity: 1; }
+body.in-3d #tre.in-cocito ~ #comandi #tre-d { box-shadow: 0 0 0 3px rgba(241,232,214,.5), 0 3px 12px rgba(0,0,0,.5); }
+/* la scheda del luogo toccato col dito */
+#tre .tre-nome.tocco { pointer-events: auto; width: min(260px, calc(100vw - 20px)); padding: .5em .8em .6em; }
+#tre .tre-nome.tocco button { display: block; margin-top: .35em; padding: .35em .8em; border-radius: 14px; background: var(--rosso); color: var(--carta); font-style: italic; }
+body.in-cocito #segnalibro, body.in-cocito #adatta { visibility: hidden; }
+/* schermi stretti: le tappe diventano punti, il cartiglio si fa piccolo */
+@media (max-width: 1100px) {
+  .cocito-tappe .punti button { width: 22px; height: 30px; padding: 0; position: relative; }
+  .cocito-tappe .punti button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cocito-tappe .punti button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: currentColor; opacity: .5; }
+  .cocito-tappe .punti button.qui { background: none; color: var(--rosso); }
+  .cocito-tappe .punti button.qui::before { width: 14px; height: 14px; margin: -7px 0 0 -7px; opacity: 1; }
+}
+
+/* ---------- Telefono (in verticale e in orizzontale) ---------- */
+#tre .tre-suggerimento { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; max-width: 82vw; padding: .7em 1.2em; border-radius: 10px;
+  background: rgba(241,232,214,.95); box-shadow: 0 2px 12px rgba(40,25,15,.35); text-align: center; font-style: italic; line-height: 1.5;
+  pointer-events: none; opacity: 0; transition: opacity .6s; }
+#tre .tre-suggerimento.visibile { opacity: 1; }
+@media (max-width: 700px), (max-height: 500px) {
+  #segnalibro { top: 8px; left: 8px; max-width: calc(100vw - 16px); font-size: 13px; padding: .3em .7em .35em; gap: .4em; flex-wrap: wrap; }
+  #comandi { right: 8px; bottom: 8px; flex-direction: column-reverse; align-items: flex-end; gap: 8px; }
+  #comandi button { width: 42px; height: 42px; }
+  #comandi #tre-d { width: 50px; height: 50px; padding: 0; justify-content: center; border-radius: 50%; }
+  #comandi #tre-d span { display: none !important; }
+  body.in-3d #indietro { display: none; }
+  #viaggio { left: 8px; bottom: 8px; gap: 6px; max-width: calc(100vw - 72px); flex-wrap: wrap; }
+  .medaglione { max-width: none; padding: .25em .35em; }
+  .medaglione .testo { display: none; }
+  .navigacanti button { padding: .55em .8em; }
+  #morale { font-size: 12.5px; padding: .5em .8em; }
+  #scelta { width: calc(100vw - 16px); max-height: 60dvh; overflow-y: auto; }
+  #scelta .numeri button { padding: .5em 0; font-size: 15px; }
+  #annuncio { max-width: 94vw; bottom: 86px; padding: .4em 1em .5em; }
+  .segnaposto .freccia { width: 46px; height: 36px; margin-left: -23px; opacity: .8; }
+  /* la pagina di Doré: in colonna, e la si scorre */
+  #pagina { --largo-incisione: calc(100vw - 24px); --alto-incisione: 64dvh; display: flex; flex-direction: column; align-items: center; gap: .7em;
+    padding: 12px 12px 22px; overflow-y: auto; }
+  #pagina .testata { order: 1; text-align: center; padding: 0 2.4em; }
+  #pagina .titolo { font-size: 24px; }
+  #pagina .incisione { order: 2; flex: none; }
+  #pagina .destra { order: 3; text-align: center; font-size: 16px; }
+  #pagina .piede { order: 4; align-items: center; padding: 0; }
+  #pagina .notizie { order: 5; text-align: center; padding: 0; font-size: 14px; }
+  #pagina-chiudi { position: fixed; top: 2px; right: 6px; z-index: 2; width: 44px; height: 44px; font-size: 34px; opacity: .85; }
+  /* il 3D */
+  body.in-3d #segnalibro { display: none; }
+  #tre .tre-comandi { left: 8px; right: 66px; bottom: 8px; flex-wrap: wrap; gap: 4px 14px; padding: .45em .9em; border-radius: 16px; font-size: 14px; }
+  #tre .tre-comandi button { padding: .3em 0; }
+  #tre .taglio input { width: 120px; }
+  .tre-etichetta { font-size: 12px; }
+  .tre-etichetta.grande { font-size: 13.5px; }
+  .cocito-cartiglio { top: 8px; left: 8px; right: 8px; max-width: none; padding: .45em .8em .55em; }
+  .cocito-cartiglio .nome { font-size: 20px; }
+  .cocito-cartiglio .persone, .cocito-cartiglio .versi { font-size: 13px; }
+  .cocito-azioni { top: auto; bottom: 64px; left: 8px; right: 66px; max-width: none; justify-content: flex-start; gap: 6px; }
+  .cocito-azioni button { font-size: 13px; padding: .45em .85em; }
+  .cocito-tappe { left: 8px; bottom: 8px; max-width: calc(100vw - 74px); }
+  .cocito-tappe .prec, .cocito-tappe .succ { width: 36px; }
+  .cocito .cocito-nome.zona, .cocito .cocito-nome.grande { font-size: 13px; }
+}
+@media (max-height: 500px) {
+  .cocito-cartiglio { right: auto; max-width: 52vw; }
+  .cocito-cartiglio .versi { display: none; }
+  #pagina { --alto-incisione: 78dvh; }
+}

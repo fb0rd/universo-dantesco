@@ -6,6 +6,7 @@
   "use strict";
   const OSD = OpenSeadragon;
   const RIDOTTO = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const STRETTO = matchMedia("(max-width: 700px), (max-height: 500px)").matches;
   const T = s => (RIDOTTO ? 0.05 : s);              // durate in secondi
   const attendi = ms => new Promise(r => setTimeout(r, RIDOTTO ? 0 : ms));
   const $ = s => document.querySelector(s);
@@ -90,7 +91,8 @@
       constrainDuringPan: true,
       mouseNavEnabled: !cop,
       gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true },
-      viewportMargins: cop ? {} : { top: 64, bottom: 96, left: 56, right: 56 },
+      // sul telefono i margini attorno alla tavola si stringono: lo schermo è poco
+      viewportMargins: cop ? {} : STRETTO ? { top: 44, bottom: 64, left: 6, right: 6 } : { top: 64, bottom: 96, left: 56, right: 56 },
       crossOriginPolicy: false,
       immediateRender: false
     };
@@ -200,6 +202,8 @@
 
     const cop = await prepara("copertina").pronto;
     cop.viewer.viewport.goHome(true);           // il libro intero: piatti e dorso
+    // sul telefono in verticale il libro intero è minuscolo: si mostra il piatto anteriore, con i cerchi d'oro
+    if (STRETTO && innerHeight > innerWidth) cop.viewer.viewport.fitBounds(rettangolo(cop, cop.W * .51, 0, cop.W * .49, cop.H), true);
     mostra(cop);
     // Nessun invito: i cerchi d'oro si scoprono da soli. Solo lì il cursore cambia e il clic apre il libro.
     const suiCerchi = e => {
@@ -209,6 +213,8 @@
     };
     cop.el.addEventListener("mousemove", e => { cop.el.style.cursor = suiCerchi(e) ? "pointer" : "default"; });
     cop.el.addEventListener("click", e => { if (suiCerchi(e)) apri(); });
+    // col dito il clic può non arrivare (il visore trattiene il tocco): basta sollevarlo sui cerchi
+    cop.el.addEventListener("pointerup", e => { if (e.pointerType !== "mouse" && suiCerchi(e)) apri(); });
 
     // La Figura universale si prepara in silenzio
     prepara("universo");
@@ -735,6 +741,15 @@
     const j = incisioniDellaSosta(stato.i)[0];
     if (pagina && j != null) { await attendi(250); apriPagina(j); }
   }
+  // dal 3D: Dante va al canto (e al luogo) indicati; con pagina, si apre anche l'incisione
+  async function apriCanto(ci, n, luogo, conPagina) {
+    let i = SEQ.findIndex(e => e.ci === ci && e.n === n && e.luogo === luogo && (!conPagina || e.dore));
+    if (i < 0) i = SEQ.findIndex(e => e.ci === ci && e.n === n && e.luogo === luogo);
+    if (i < 0) i = primaDelCanto(ci, n);
+    if (i < 0) return;
+    if (i !== stato.i || !visori[stato.scena]?.posSegno) await vai(i, "salto");
+    if (conPagina) { const j = incisioniDellaSosta(stato.i).find(k => SEQ[k].n === n) ?? incisioniDellaSosta(stato.i)[0]; if (j != null) { await attendi(150); apriPagina(j); } }
+  }
   // apre l'incisione della sosta in cui si trova Dante, se c'è
   function apriSosta() { const j = incisioniDellaSosta(stato.i)[0]; if (j != null) apriPagina(j); }
   const primaDiSosta = i => { const k = chiave(SEQ[i]); while (i > 0 && chiave(SEQ[i - 1]) === k) i--; return i; };
@@ -847,7 +862,7 @@
   // La vista 3D si carica solo la prima volta che la si apre
   $("#tre-d").addEventListener("click", () => {
     if (window.TRE?.aperto) return window.TRE.chiudi();
-    import("./tre.js?v=20261202e").then(m => m.apri()).catch(err => console.error(err));
+    import("./tre.js?v=20261203n").then(m => m.apri()).catch(err => console.error(err));
   });
   $("#tre-chiudi").addEventListener("click", () => window.TRE?.chiudi());
   window.UNIVERSO = {
@@ -857,7 +872,11 @@
     apriSosta, teletrasporta: l => teletrasporta(l, true),
     occupato: () => stato.inTransizione || paginaAperta(),
     nome: id => LUOGHI[id]?.nome || "",
-    conDore: id => SEQ.some(e => e.luogo === id && e.dore)
+    conDore: id => SEQ.some(e => e.luogo === id && e.dore),
+    luogo: id => LUOGHI[id],
+    verso: id => [...VERSI.versi, ...VERSI.servizio].find(v => v.id === id),
+    conDoreNelCanto: (ci, n, luogo) => SEQ.some(e => e.ci === ci && e.n === n && e.luogo === luogo && e.dore),
+    apriCanto
   };
 
   avvia();
