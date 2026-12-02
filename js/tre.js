@@ -9,7 +9,7 @@
    Unità: il raggio della Terra. Il Purgatorio sta verso +y, Gerusalemme verso −y. */
 import * as THREE from "../lib/three/three.module.js";
 import { OrbitControls } from "../lib/three/OrbitControls.js";
-import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261205g";
+import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261206a";
 
 const U = window.UNIVERSO;
 const RAD = Math.PI / 180;
@@ -1726,7 +1726,7 @@ async function entraCocito(luogo, subito = false) {
     if (!cocito) {
       $("#tre").classList.add("carica-cocito");
       await new Promise(r => setTimeout(r, 60));
-      const m = await import("./cocito.js?v=20261205g");
+      const m = await import("./cocito.js?v=20261206a");
       cocito = m.creaCocito(renderer, { U, sveglia, leggero: LEGGERO, esci: esciDalCocito, chiudi });
       cocito.ridimensiona(W, H);
       $("#tre").classList.remove("carica-cocito");

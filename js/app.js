@@ -216,8 +216,8 @@
 
     const cop = await prepara("copertina").pronto;
     cop.viewer.viewport.goHome(true);           // il libro intero: piatti e dorso
-    // sul telefono in verticale il libro intero è minuscolo: si mostra il piatto anteriore, con i cerchi d'oro
-    if (STRETTO && innerHeight > innerWidth) cop.viewer.viewport.fitBounds(rettangolo(cop, cop.W * .51, 0, cop.W * .49, cop.H), true);
+    // sul telefono in verticale il libro intero è minuscolo: si mostrano il dorso con il titolo e il piatto anteriore con i cerchi d’oro
+    if (STRETTO && innerHeight > innerWidth) cop.viewer.viewport.fitBounds(rettangolo(cop, cop.W * .395, 0, cop.W * .605, cop.H), true);
     mostra(cop);
     // Nessun invito: i cerchi d'oro si scoprono da soli. Solo lì il cursore cambia e il clic apre il libro.
     const suiCerchi = e => {
@@ -876,7 +876,7 @@
   // La vista 3D si carica solo la prima volta che la si apre
   $("#tre-d").addEventListener("click", () => {
     if (window.TRE?.aperto) return window.TRE.chiudi();
-    import("./tre.js?v=20261205g").then(m => m.apri()).catch(err => console.error(err));
+    import("./tre.js?v=20261206a").then(m => m.apri()).catch(err => console.error(err));
   });
   $("#tre-chiudi").addEventListener("click", () => window.TRE?.chiudi());
   window.UNIVERSO = {

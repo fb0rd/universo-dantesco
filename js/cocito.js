@@ -8,7 +8,7 @@
    Passato il centro il mondo si capovolge: da lì si sale verso l'altro emisfero. */
 import * as THREE from "../lib/three/three.module.js";
 import { OrbitControls } from "../lib/three/OrbitControls.js";
-import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261205g";
+import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261206a";
 
 const { clamp, smoothstep } = THREE.MathUtils;
 const RIDOTTO = matchMedia("(prefers-reduced-motion: reduce)").matches;
