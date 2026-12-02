@@ -8,7 +8,7 @@
    Passato il centro il mondo si capovolge: da lì si sale verso l'altro emisfero. */
 import * as THREE from "../lib/three/three.module.js";
 import { OrbitControls } from "../lib/three/OrbitControls.js";
-import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261207a";
+import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261207b";
 
 const { clamp, smoothstep } = THREE.MathUtils;
 const RIDOTTO = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -408,7 +408,7 @@ export function creaCocito(renderer, { U, sveglia, leggero = false, esci, chiudi
   }
 
   /* ---------- I Giganti attorno al pozzo, dall'ombelico in su fuori dalla ripa (Inf., XXXI) ---------- */
-  let manoAnteo = null;
+  let manoAnteo = null, anteo = null;
   {
     const pelle = "#6a6058";
     const metti = (chi, az, h = 15) => {
@@ -431,9 +431,9 @@ export function creaCocito(renderer, { U, sveglia, leggero = false, esci, chiudi
     const ferro = mat("#3d3b39", { metalness: .55, roughness: .45 });
     for (let k = 0; k < 5; k++) { const giro = new THREE.Mesh(new THREE.TorusGeometry(.15 + k * .004, .012, 5, 28), ferro); giro.position.y = .5 + k * .065; giro.rotation.x = Math.PI / 2 + (k % 2 ? .08 : -.08); giro.scale.set(1.25, .85, 1); fialte.g.add(giro); }
     // Anteo, chinato, che posa Dante e Virgilio sul fondo (Inf., XXXI, 130-143)
-    const anteo = metti("Anteo", Math.PI / 2);
-    anteo.busto.rotation.x = .3; anteo.testa.position.set(0, .86, .08);
-    anteo.braccia[1].rotation.x = -1.25; anteo.braccia[1].rotation.z = .12; anteo.braccia[0].rotation.x = -.3;
+    anteo = metti("Anteo", Math.PI / 2);
+    anteo.testa.position.set(0, .86, .08);
+    anteo.braccia[1].rotation.z = .12; anteo.braccia[0].rotation.x = -.3;
     manoAnteo = anteo.braccia[1].userData.mano;
     // gli altri, più lontani nel buio
     for (const az of [Math.PI / 2 - .55, Math.PI / 2 + .6, Math.PI / 2 - 1.1, Math.PI / 2 + 1.2, -Math.PI / 2]) { const u = metti("", az, 14 + caso() * 2); u.braccia[0].rotation.z = -.15; u.braccia[1].rotation.z = .15; }
@@ -575,7 +575,23 @@ export function creaCocito(renderer, { U, sveglia, leggero = false, esci, chiudi
     return p;
   }
 
-  /* ---------- La rotaia del film: dai Giganti alle stelle, senza fermate obbligate ---------- */
+  /* ---------- Anteo che posa i poeti sul ghiaccio e si rialza «come albero in nave» (Inf., XXXI, 130-145) ----------
+     tre pose: con i poeti in mano, chinato fino al fondo, di nuovo ritto */
+  // si volta dal lato dei poeti che arrivano verso il lago, e lì si china
+  const POSE = [{ giro: 0, chino: 0, braccio: -1.4, busto: .1 }, { giro: Math.PI, chino: .75, braccio: -.2, busto: .3 }, { giro: Math.PI, chino: 0, braccio: -.1, busto: 0 }];
+  anteo.g.rotation.order = "YXZ";
+  function posaAnteo(a, b, k) {
+    const A = POSE[a], B = POSE[b], l = (x, y) => x + (y - x) * k;
+    anteo.g.rotation.y = l(A.giro, B.giro); anteo.g.rotation.x = l(A.chino, B.chino); anteo.braccia[1].rotation.x = l(A.braccio, B.braccio); anteo.busto.rotation.x = l(A.busto, B.busto);
+    anteo.g.updateMatrixWorld(true);
+  }
+  const _m = new THREE.Vector3();
+  posaAnteo(1, 1, 0); const giu = manoAnteo.getWorldPosition(new THREE.Vector3());
+  const posato = V(giu.x, G, giu.z);                  // dove i poeti toccano il ghiaccio
+  posaAnteo(0, 0, 0);
+
+  /* ---------- La rotaia del film: dai Giganti alle stelle, senza fermate obbligate ----------
+     breve: i Giganti e Anteo, gli incontri di Cocito, Lucifero, la capriola, la burella e le stelle */
   const T = id => TAPPE.find(t => t.id === id);
   const CHIAVI = [];
   const metti = (tp, d, extra = {}) => {
@@ -583,22 +599,23 @@ export function creaCocito(renderer, { U, sveglia, leggero = false, esci, chiudi
     CHIAVI.push({ p: nelMondo(tp, "occhio", capo), t: nelMondo(tp, "mira", capo), poeti: nelMondo(tp, "poeti", capo), theta: capo ? Math.PI : 0, d, canto: tp.canto, luogo: tp.luogo, luce: .6, ...extra });
   };
   const via = (xyz, d, rif, extra = {}) => CHIAVI.push({ p: V(...xyz), t: null, poeti: null, theta: 0, d, canto: rif.canto, luogo: rif.luogo, luce: .6, ...extra });
-  metti(T("giganti"), 6, { titolo: ["Inferno · Canto XXXI", "Il pozzo dei Giganti"] });
-  for (const p of VIE[0]) via(p, 3.6, T("giganti"));
-  metti(T("caina"), 5, { titolo: ["Canto XXXII", "Caina"] });
-  metti(T("antenora"), 5, { titolo: ["Canto XXXII", "Antenora"] });
-  metti(T("ugolino"), 6, { titolo: ["Canto XXXIII", "Il conte Ugolino"], verso: "v-inf-33-75" });
-  metti(T("tolomea"), 5, { titolo: ["Canto XXXIII", "Tolomea"] });
-  metti(T("giudecca"), 7.5, { titolo: ["Canto XXXIV", "Giudecca"] });
-  VIE[5].forEach((p, i) => via(p, 3.4, T("giudecca"), { luce: i ? 2.2 : 1 }));
-  metti(T("centro"), 4, { titolo: ["", "Il centro della Terra"], luce: 2.2 });
+  metti(T("giganti"), 4.5, { titolo: ["Inferno · Canto XXXI", "Il pozzo dei Giganti"] });
+  // Anteo si china e posa i poeti; l'occhio scende con loro sul ghiaccio
+  CHIAVI.push({ p: V(posato.x + 13, G + 6, posato.z - 13), t: posato.clone().setY(G + 2), poeti: posato.clone(), theta: 0, d: 3, canto: 31, luogo: "inf-giganti", luce: .6 });
+  metti(T("caina"), 3, { titolo: ["Canto XXXII", "Caina"] });
+  metti(T("antenora"), 2.5, { titolo: ["Canto XXXII", "Antenora"] });
+  metti(T("ugolino"), 3.5, { titolo: ["Canto XXXIII", "Il conte Ugolino"], verso: "v-inf-33-75" });
+  metti(T("tolomea"), 2.5, { titolo: ["Canto XXXIII", "Tolomea"] });
+  metti(T("giudecca"), 3.5, { titolo: ["Canto XXXIV", "Giudecca"] });
+  VIE[5].forEach((p, i) => via(p, 1.4, T("giudecca"), { luce: i ? 2.2 : 1 }));
+  metti(T("centro"), 1.8, { titolo: ["", "Il centro della Terra"], luce: 2.2 });
   // la capriola: l'occhio resta fermo, il mondo gira attorno ai poeti
-  { const c = CHIAVI[CHIAVI.length - 1]; CHIAVI.push({ ...c, p: c.p.clone(), t: c.t.clone(), poeti: c.poeti.clone(), theta: Math.PI, d: 3.5, titolo: null, luogo: "inf-burella" }); }
-  metti(T("gambe"), 4.5, { luce: 2.2, verso: "s-capriola" });
-  for (let t = .012, primo = true; t < .985; t += .015, primo = false) {
-    metti({ tubo: t, capovolto: true, canto: 34, luogo: "inf-burella" }, .42, { luce: 3.2, ...(primo ? { titolo: ["", "La natural burella"] } : {}) });
+  { const c = CHIAVI[CHIAVI.length - 1]; CHIAVI.push({ ...c, p: c.p.clone(), t: c.t.clone(), poeti: c.poeti.clone(), theta: Math.PI, d: 2.2, titolo: null, luogo: "inf-burella" }); }
+  metti(T("gambe"), 2, { luce: 2.2, verso: "s-capriola" });
+  for (let t = .012, primo = true; t < .985; t += .05, primo = false) {
+    metti({ tubo: t, capovolto: true, canto: 34, luogo: "inf-burella" }, .2, { luce: 3.2, ...(primo ? { titolo: ["", "La natural burella"] } : {}) });
   }
-  metti({ spazio: "uscita", occhio: [0, 1.4, .6], mira: [0, 8, -20], poeti: [1, 0, 1.6], capovolto: true, canto: 34, luogo: "inf-burella" }, 2.5, { luce: 1 });
+  metti({ spazio: "uscita", occhio: [0, 1.4, .6], mira: [0, 8, -20], poeti: [1, 0, 1.6], capovolto: true, canto: 34, luogo: "inf-burella" }, 1.5, { luce: 1 });
   metti(T("stelle"), 0, { titolo: ["", "A riveder le stelle"], verso: "v-inf-34-139", luce: 1 });
   // le vie intermedie guardano dove si va; i poeti vi passano a metà strada
   for (let i = 0; i < CHIAVI.length; i++) {
@@ -618,6 +635,11 @@ export function creaCocito(renderer, { U, sveglia, leggero = false, esci, chiudi
     const a = CHIAVI[w.i], b = CHIAVI[Math.min(w.i + 1, CHIAVI.length - 1)];
     mondo.rotation.x = a.theta + (b.theta - a.theta) * dolce(w.k); mondo.updateMatrixWorld(true);
     viaPoeti.getPoint(w.u, coppia.position);
+    // Anteo: chinandosi tiene i poeti in mano e li cala fino al ghiaccio, poi si rialza
+    if (w.i === 0) {
+      const k = dolce(w.k); posaAnteo(0, 1, k);
+      manoAnteo.getWorldPosition(_m); coppia.position.copy(_m).lerp(posato, k * k); coppia.position.y += .1 * (1 - k);
+    } else posaAnteo(1, 2, w.i === 1 ? dolce(Math.min(1, w.k * 1.6)) : 1);
     const d = _w.copy(controlli.target).sub(coppia.position); coppia.rotation.set(0, Math.atan2(d.x, d.z), 0);
     lanterna.intensity = a.luce + (b.luce - a.luce) * w.k;
     schermo.progresso(w.u);
@@ -671,7 +693,7 @@ export function creaCocito(renderer, { U, sveglia, leggero = false, esci, chiudi
       if (ambiente) { tempo += dt; for (const f of animati) f(dt, tempo); }
       film.passo(dt);
       // in fondo al film: le stelle, poi si esce sulla spiaggia del Purgatorio
-      if (film.fine && film.stato.verso > 0 && !finito) { finito = true; setTimeout(() => { if (attivo && film.fine) esci("purgatorio"); else finito = false; }, 3800); }
+      if (film.fine && film.stato.verso > 0 && !finito) { finito = true; setTimeout(() => { if (attivo && film.fine) esci("purgatorio"); else finito = false; }, 2600); }
     },
     disegna() { renderer.render(scena, camera); posaEtichette(); },
     ridimensiona(w, h) { W = w; H = h; camera.aspect = w / h; camera.fov = camera.aspect < 1 ? Math.min(75, 50 / Math.pow(camera.aspect, .45)) : 50; camera.updateProjectionMatrix(); },

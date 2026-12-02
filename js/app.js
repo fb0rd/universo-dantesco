@@ -43,7 +43,8 @@
     "inferno-pianta": [{ chi: "caronte", pos: [2102, 1612] },
       // sulla pianta i cerchi sono fitti: i custodi stanno sul margine, ciascuno allineato al suo cerchio
       { chi: "minosse", luogo: "inf-c2", margine: [2120, -.05] }, { chi: "cerbero", luogo: "inf-c3", margine: [2130, 0] }, { chi: "pluto", luogo: "inf-c4", margine: [2120, .08] },
-      { chi: "furie", luogo: "inf-dite", margine: [2250, .2] }, { chi: "gerione", luogo: "inf-burrato", margine: [2250, -.22], lato: 1 }],
+      { chi: "furie", luogo: "inf-dite", margine: [2250, .2] }, { chi: "gerione", luogo: "inf-burrato", margine: [2250, -.22], lato: 1 },
+      { chi: "ulisse", luogo: "inf-b8", d: [-190, 30] }],
     "inferno-sezione": [{ chi: "caronte", pos: [2300, 1345] },
       { chi: "minosse", luogo: "inf-c2", d: [-230, 40] }, { chi: "cerbero", luogo: "inf-c3", d: [-260, 120] },
       { chi: "gerione", luogo: "inf-burrato", d: [330, 40] }, { chi: "lucifero", luogo: "inf-giudecca", d: [0, 470] }],
@@ -884,7 +885,7 @@
   // La vista 3D si carica solo la prima volta che la si apre
   $("#tre-d").addEventListener("click", () => {
     if (window.TRE?.aperto) return window.TRE.chiudi();
-    import("./tre.js?v=20261207a").then(m => m.apri()).catch(err => console.error(err));
+    import("./tre.js?v=20261207b").then(m => m.apri()).catch(err => console.error(err));
   });
   $("#tre-chiudi").addEventListener("click", () => window.TRE?.chiudi());
   window.UNIVERSO = {

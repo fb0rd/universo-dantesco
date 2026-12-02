@@ -207,6 +207,11 @@
       ${[[6, 92, "#d4af37"], [12, 96, "#f6f2ea"], [40, 94, "#a3192d"], [46, 97, "#d4af37"], [30, 56, "#a3192d"], [34, 60, "#f6f2ea"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="${c}" stroke="#6b5a2a" stroke-width=".5"/>`).join("")}
       <path d="M2 98 q4 -6 8 0 M36 98 q4 -6 8 0" fill="none" stroke="#4f7a2a" stroke-width="1.2"/>`) },
     // l'aquila di Giove, fatta delle anime luminose (Par., XVIII-XX)
+    // la fiamma «cornuta» dell'ottava bolgia: dentro, Ulisse e Diomede; il corno maggiore è Ulisse (Inf., XXVI, 52-54 e 85-90)
+    ulisse: { nome: "Ulisse e Diomede nella fiamma a due corna", disegno: () => svg(50, 100, `${ombra(25, 15)}
+      <path d="M12 93 Q4 74 10 58 Q14 44 17 8 Q30 30 27 50 Q31 40 37 25 Q46 46 41 66 Q44 82 38 93 Q25 98 12 93Z" fill="#e8742a" stroke="${INCH}" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M16 90 Q10 74 15 60 Q18 48 19 28 Q27 44 25 60 Q30 52 35 42 Q40 56 37 70 Q38 84 34 90 Q25 94 16 90Z" fill="#f6c64a"/>
+      <path d="M20 88 Q16 76 20 66 Q22 74 25 70 Q29 62 32 68 Q34 80 30 88 Q25 91 20 88Z" fill="#fff1b8"/>`) },
     aquila: { nome: "L'aquila delle anime giuste", alto: 70, disegno: () => {
       const punti = [];
       const tratto = (x0, y0, x1, y1, n) => { for (let i = 0; i <= n; i++) punti.push([x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n]); };

@@ -9,7 +9,7 @@
    Unità: il raggio della Terra. Il Purgatorio sta verso +y, Gerusalemme verso −y. */
 import * as THREE from "../lib/three/three.module.js";
 import { OrbitControls } from "../lib/three/OrbitControls.js";
-import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261207a";
+import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261207b";
 
 const U = window.UNIVERSO;
 const RAD = Math.PI / 180;
@@ -335,7 +335,7 @@ function costruisci() {
   // La Terra: terraferma attorno a Gerusalemme, l'oceano nell'emisfero del Purgatorio
   const B = BOCCA * STRINGI * RAD;
   // la mappa vaga delle terre è girata e scalata in modo che la selva oscura cada in Italia
-  { const v = sup(36, azimutPianta("inf-antinferno")); MAPPA.giro = Math.atan2(-22, 10) - Math.atan2(v.x, -v.z); MAPPA.scala = 36 / Math.hypot(22, 10); }
+  { const v = sup(36, azimutPianta("inf-antinferno")); MAPPA.giro = Math.atan2(-22, 10) - Math.atan2(v.x, -v.z); MAPPA.scala = 36 / Math.hypot(22, 10); MAPPA.selva = sup(39, azimutPianta("inf-antinferno")).normalize(); }
   const g = mappamondo(new THREE.SphereGeometry(1, 192, 128, 0, Math.PI * 2, 0, Math.PI - B));
   registra(new THREE.Mesh(g, materiale(0xffffff, { vertexColors: true, side: THREE.FrontSide })), null);
   mondo.add(new THREE.Mesh(new THREE.SphereGeometry(.999, 64, 48, 0, Math.PI * 2, 0, Math.PI - B), materiale(C.terraDentro, { side: THREE.BackSide })));
@@ -716,6 +716,24 @@ function paesaggiInferno() {
   for (let i = 0; i < n8; i++) { const v = sfera(f8.rm + .004 + caso() * .006, f8.to - (.3 + caso() * .4) * f8.d, caso() * Math.PI * 2); p8[3 * i] = v.x; p8[3 * i + 1] = v.y; p8[3 * i + 2] = v.z; }
   const fiammelle = nuvola(p8, { colore: "#ffb050", size: .006, additivo: true });
   animati.push((dt, t) => { fiammelle.material.opacity = .8 + .12 * Math.sin(t * 1.6); });
+  // e, più grande delle altre, la fiamma «cornuta» di Ulisse e Diomede: il corno maggiore è Ulisse (Inf., XXVI, 52-54 e 85-90)
+  {
+    const g = new THREE.Group(), lingua = new THREE.ConeGeometry(1, 1, 10, 1, true);
+    const fuori = new THREE.MeshBasicMaterial({ color: "#e8621c", transparent: true, opacity: .92, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: PIANI, clipIntersection: true });
+    const dentro = new THREE.MeshBasicMaterial({ color: "#ffd36a", transparent: true, opacity: .95, depthWrite: false, clippingPlanes: PIANI, clipIntersection: true });
+    const corna = [];
+    // le due corna nascono da una sola base e si aprono, come una fiamma divisa
+    for (const [x, h, r, z] of [[-.0011, .017, .0022, .2], [.0013, .012, .0018, -.28]]) {
+      const c = new THREE.Group(); c.position.x = x; c.userData.z = z; c.rotation.z = z;
+      const a = new THREE.Mesh(lingua, fuori); a.scale.set(r, h, r); a.position.y = h / 2;
+      const b = new THREE.Mesh(lingua, dentro); b.scale.set(r * .5, h * .6, r * .5); b.position.y = h * .3;
+      c.add(a, b); g.add(c); corna.push(c);
+    }
+    const az8 = azimutPianta("inf-b8");
+    // di fronte a chi guarda dal mezzo del pozzo: le corna si aprono lungo il fosso
+    const p8f = sfera(f8.rm + .002, f8.to - .5 * f8.d, az8); orienta(g, p8f, new THREE.Vector3(-p8f.x, 0, -p8f.z)); mondo.add(g);
+    animati.push((dt, t) => { corna.forEach((c, i) => { c.scale.set(1, 1 + .1 * Math.sin(t * 5.3 + i * 2), 1); c.rotation.z = c.userData.z + .06 * Math.sin(t * 2.1 + i); }); });
+  }
 }
 
 /* ---------- I paesaggi del testo: Purgatorio ---------- */
@@ -1318,7 +1336,9 @@ function ecumene(v) {
   let L = -1, S = -1;
   for (const e of TERRE) L = Math.max(L, dentro(e));
   for (const e of MARI) S = Math.max(S, dentro(e));
-  return smoothstep(L - Math.max(0, S) * 1.6, -.04, .06) * (1 - smoothstep(a, 78, 88));
+  // la selva oscura e il colle stanno su terra ferma, non in mezzo al mare
+  const selva = MAPPA.selva ? 1 - (Math.acos(clamp(v.dot(MAPPA.selva), -1, 1)) / RAD + n * 6) / 12.5 : -1;
+  return smoothstep(Math.max(L - Math.max(0, S) * 1.6, selva), -.04, .06) * (1 - smoothstep(a, 78, 88));
 }
 function mappamondo(g) {
   const pos = g.attributes.position, col = new Float32Array(pos.count * 3), v = new THREE.Vector3();
@@ -1425,10 +1445,13 @@ function nomi() {
   etichetta("Castello del Limbo", sfera(.905, 54, azimutPianta("inf-c1")), "dentro");
   etichetta("Mura di Dite", () => sfera(.74, 40, lontano()), "dentro");
   etichetta("Abisso di Gerione", () => sfera(.42, 24.4, lontano()), "dentro");
+  { const f8 = fossoDati(7); etichetta("Ulisse e Diomede", sfera(f8.ro + .03, f8.to - .5 * f8.d, azimutPianta("inf-b8")), "dentro"); }
   etichetta("Al lago ghiacciato di Cocito ↓", new THREE.Vector3(0, -.08, 0), "asse", { classe: "porta", sempre: true, clic: () => entraCocito("inf-giganti") });
   // le due avventure del Purgatorio, come quella del Cocito: pulsanti sulla mappa, ben distanti l'uno dall'altro
-  etichetta("Giro del monte del Purgatorio ⟳", new THREE.Vector3(0, py(2600), 0), "asse", { classe: "porta", sempre: true, clic: () => entraMonte() });
-  etichetta("Sali ai cieli ↑", new THREE.Vector3(0, py(1170) + .03, 0), "asse", { classe: "porta", sempre: true, sposta: "translate(-50%, calc(-100% - 14px))", clic: () => entraSalita() });
+  // si mostrano quando si guarda il monte dal suo lato e non troppo da lontano
+  const vistaDelMonte = () => _cam.y > .35 && _cam.length() < 13;
+  etichetta("Giro del monte del Purgatorio ⟳", new THREE.Vector3(0, py(2600), 0), "asse", { classe: "porta", sempre: true, quando: vistaDelMonte, clic: () => entraMonte() });
+  etichetta("Sali ai cieli ↑", new THREE.Vector3(0, py(1170) + .03, 0), "asse", { classe: "porta", sempre: true, quando: vistaDelMonte, sposta: "translate(-50%, calc(-100% - 14px))", clic: () => entraSalita() });
   etichetta("Antipurgatorio", () => cil(.395, py(3700), vicino()), "fuori");
   const NOMI_CIELI = { "par-luna": "Luna", "par-mercurio": "Mercurio", "par-venere": "Venere", "par-sole": "Sole", "par-marte": "Marte",
     "par-giove": "Giove", "par-saturno": "Saturno", "par-stelle": "Stelle fisse", "par-primo-mobile": "Primo Mobile" };
@@ -1469,6 +1492,29 @@ function inVista(p) {
     return false;
   }
   return true;
+}
+// la roccia della Terra: la crosta e la massa piena; vuoti sono l'aria fuori, la voragine, lo spicchio tolto e la bocca scoperchiata
+function solido(q) {
+  const r = q.length();
+  if (r > 1.006) return false;
+  if (taglio.ampiezza > .15 && tolto(q)) return false;
+  const t = Math.acos(clamp(-q.y / Math.max(r, 1e-6), -1, 1)) / RAD / STRINGI;
+  if (r > VOLTA - .004) return !(scoperchiato && !calotta.visible && t < BOCCA);
+  return t >= aperturaA(r);
+}
+// l'occhio non entra nella massa della Terra: se un gesto ve lo porterebbe, resta dov'era
+const buono = { p: new THREE.Vector3(), t: new THREE.Vector3(), si: false }, _q = new THREE.Vector3(), _b = new THREE.Vector3();
+function fuoriDallaRoccia() {
+  mondo.worldToLocal(_q.copy(camera.position));
+  if (buono.si) {
+    mondo.worldToLocal(_b.copy(buono.p));
+    if (!solido(_b)) {
+      let dentro = false;
+      for (let i = 1; i <= 8 && !dentro; i++) dentro = solido(_e.copy(_b).lerp(_q, i / 8));
+      if (dentro) { camera.position.copy(buono.p); controlli.target.copy(buono.t); camera.lookAt(controlli.target); return; }
+    }
+  }
+  buono.p.copy(camera.position); buono.t.copy(controlli.target); buono.si = true;
 }
 function posaEtichette() {
   mondo.worldToLocal(_cam.copy(camera.position));
@@ -1688,9 +1734,10 @@ function ciclo(now = performance.now()) {
     cocito.disegna();
     return;
   }
-  if (inSalita) salita.film.passo(dt);
+  if (inSalita) salita.passo(dt);
   if (inMonte) monte.passo(dt);
   if (controlli.update()) sveglia();
+  if (!inSalita && !inMonte) fuoriDallaRoccia();
   // lo spicchio tolto segue, con calma, il lato da cui si guarda
   mondo.worldToLocal(dallaCamera.copy(camera.position));
   if (Math.hypot(dallaCamera.x, dallaCamera.z) > .02) {
@@ -1727,7 +1774,7 @@ async function entraCocito(luogo, subito = false) {
     if (!cocito) {
       $("#tre").classList.add("carica-cocito");
       await new Promise(r => setTimeout(r, 60));
-      const m = await import("./cocito.js?v=20261207a");
+      const m = await import("./cocito.js?v=20261207b");
       cocito = m.creaCocito(renderer, { U, sveglia, leggero: LEGGERO, esci: esciDalCocito, chiudi });
       cocito.ridimensiona(W, H);
       $("#tre").classList.remove("carica-cocito");
@@ -1747,8 +1794,9 @@ async function esciDalCocito(dove) {
   velo.classList.add("pieno"); await new Promise(r => setTimeout(r, RIDOTTO ? 30 : 450));
   inCocito = false; cocito.disattiva(); controlli.enabled = true;
   $("#tre .tre-etichette").hidden = false;
-  // in fondo al film del Cocito si riemerge nel 3D: il mondo capovolto, sulla spiaggia del Purgatorio
-  if (dove === "purgatorio") { await entraSalita(true); requestAnimationFrame(() => velo.classList.remove("pieno")); return; }
+  // in fondo al film del Cocito si riemerge nel 3D, col mondo capovolto: sulla spiaggia del Purgatorio,
+  // alle pendici del monte che sta sulla stessa isola; poi la vista si allontana e lo mostra di facciata, libera
+  if (dove === "purgatorio") { await approda(velo); return; }
   // si risale e si guarda il pozzo da sopra, con l'Inferno scoperchiato
   if (!scoperchiato) { scoperchiato = true; calotta.visible = false; calotta.position.set(.5, -2.2, 0); calotta.rotation.z = -.7; $("#scoperchia").textContent = "Richiudi"; $("#scoperchia").classList.remove("invito"); }
   camera.position.copy(mondo.localToWorld(new THREE.Vector3(.05, -.35, .1))); controlli.target.copy(mondo.localToWorld(new THREE.Vector3(0, -.05, 0)));
@@ -1757,6 +1805,19 @@ async function esciDalCocito(dove) {
   vistaInferno(2200);
 }
 
+async function approda(velo) {
+  const cil = (r, y, phi) => new THREE.Vector3(r * Math.cos(phi), y, r * Math.sin(phi));
+  animCamera = null; mondo.rotation.x = 0; mondo.updateMatrixWorld(true);
+  taglio.ampiezza = 0; $("#taglio").value = 0;
+  camera.position.copy(cil(.62, .905, PHI_SPIAGGIA - .12)); controlli.target.set(0, 1.03, 0); controlli.update();
+  sveglia(800);
+  requestAnimationFrame(() => velo.classList.remove("pieno"));
+  await new Promise(r => setTimeout(r, RIDOTTO ? 0 : 2600));
+  if (!aperto || inCocito || inSalita || inMonte) return;
+  await volo(vistaMonte().p, vistaMonte().t, 3200);
+}
+// il monte del Purgatorio di facciata, da lontano: col mondo capovolto sta in alto, sulla sua isola
+function vistaMonte() { return { p: new THREE.Vector3(0, 1.32, 2.9), t: new THREE.Vector3(0, 1.1, 0) }; }
 
 /* ---------- La salita: dalla spiaggia del Purgatorio, cornice dopo cornice, e poi di cielo in cielo ----------
    Come nel Cocito, si tiene premuto lo spazio (o il dito) e la vista sale; da fermi ci si guarda attorno da vicino. */
@@ -1797,7 +1858,9 @@ function preparaSalita() {
     azioni.querySelector(".dore").hidden = !U.conDore(c.luogo);
   };
   const film = guida({ rotaia, camera, controlli, sveglia, aggiorna: accorda });
-  const comandi = tieniPremuto({ tela: renderer.domElement, attivo: () => inSalita && !U.occupato(), cambia: v => { if (v) { schermo.partito(); nome.hidden = true; } film.verso(v); } });
+  // «Sali ai cieli» parte dalla cima del monte e sale da solo fino alla Luna; poi si va avanti tenendo premuto
+  let auto = null;
+  const comandi = tieniPremuto({ tela: renderer.domElement, attivo: () => inSalita && !U.occupato(), cambia: v => { auto = null; if (v) { schermo.partito(); nome.hidden = true; } film.verso(v); } });
   const nome = $("#tre .tre-nome");
   comandi.pulsante(schermo.$(".avanti"), 1); comandi.pulsante(schermo.$(".indietro"), -1);
   azioni.querySelector(".libera").addEventListener("click", () => esciSalita());
@@ -1809,7 +1872,11 @@ function preparaSalita() {
     comandi.ferma(); volo(...(() => { const p = new THREE.Vector3(), t = new THREE.Vector3(); rotaia.posa(rotaia.tempoDi(j), p, t); return [mondo.localToWorld(p), mondo.localToWorld(t)]; })(), 1400)
       .then(() => { film.stato.tempo = rotaia.tempoDi(j); corrente = -1; accorda(rotaia.dove(film.stato.tempo)); });
   };
-  return { film, schermo, comandi, avanti: () => capitolo(1), indietro: () => capitolo(-1), rotaia, ricomincia() { corrente = -1; } };
+  const iCima = C.findIndex(c => c.luogo === "pur-eden"), iLuna = C.findIndex(c => c.luogo === "par-luna");
+  return { film, schermo, comandi, avanti: () => capitolo(1), indietro: () => capitolo(-1), rotaia, ricomincia() { corrente = -1; auto = null; },
+    tempoCima: rotaia.tempoDi(iCima),
+    parti() { auto = rotaia.tempoDi(iLuna); film.verso(1); },
+    passo(dt) { film.passo(dt); if (auto != null && film.stato.tempo >= auto) { auto = null; film.verso(0); } } };
 }
 // l'Inferno in basso, il Purgatorio in alto: le chiavi della salita sono scritte con il mondo dritto
 async function entraSalita(daCocito = false) {
@@ -1824,8 +1891,9 @@ async function entraSalita(daCocito = false) {
   // le chiavi della rotaia sono nel sistema del mondo, che ora coincide con quello della scena
   controlli.minDistance = .004; controlli.maxDistance = 3;
   $("#tre").classList.add("in-salita"); salita.schermo.el.hidden = false;
-  salita.ricomincia(); salita.film.vai(0); controlli.enabled = true; controlli.update(); sveglia(800);
-  if (!daCocito) requestAnimationFrame(() => velo.classList.remove("pieno"));
+  // dalla cima del Paradiso terrestre: il film parte da sé e porta su, fino al cielo della Luna
+  salita.ricomincia(); salita.film.vai(daCocito ? 0 : salita.tempoCima); controlli.enabled = true; controlli.update(); sveglia(800);
+  if (!daCocito) { requestAnimationFrame(() => velo.classList.remove("pieno")); setTimeout(() => { if (inSalita) salita.parti(); }, RIDOTTO ? 0 : 900); }
 }
 function esciSalita(subito = false) {
   if (!inSalita) return;
