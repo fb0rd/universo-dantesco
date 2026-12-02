@@ -9,7 +9,7 @@
    Unità: il raggio della Terra. Il Purgatorio sta verso +y, Gerusalemme verso −y. */
 import * as THREE from "../lib/three/three.module.js";
 import { OrbitControls } from "../lib/three/OrbitControls.js";
-import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261206a";
+import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261207a";
 
 const U = window.UNIVERSO;
 const RAD = Math.PI / 180;
@@ -1426,8 +1426,9 @@ function nomi() {
   etichetta("Mura di Dite", () => sfera(.74, 40, lontano()), "dentro");
   etichetta("Abisso di Gerione", () => sfera(.42, 24.4, lontano()), "dentro");
   etichetta("Al lago ghiacciato di Cocito ↓", new THREE.Vector3(0, -.08, 0), "asse", { classe: "porta", sempre: true, clic: () => entraCocito("inf-giganti") });
-  etichetta("Monte del Purgatorio ⟳", new THREE.Vector3(0, py(1170) + .075, 0), "fuori", { classe: "grande porta", sempre: true, clic: () => entraMonte() });
-  etichetta("Sali ai cieli ↑", new THREE.Vector3(0, py(1170) + .075, 0), "fuori", { classe: "porta", sempre: true, sposta: "translate(-50%, calc(-100% - 20px))", clic: () => entraSalita() });
+  // le due avventure del Purgatorio, come quella del Cocito: pulsanti sulla mappa, ben distanti l'uno dall'altro
+  etichetta("Giro del monte del Purgatorio ⟳", new THREE.Vector3(0, py(2600), 0), "asse", { classe: "porta", sempre: true, clic: () => entraMonte() });
+  etichetta("Sali ai cieli ↑", new THREE.Vector3(0, py(1170) + .03, 0), "asse", { classe: "porta", sempre: true, sposta: "translate(-50%, calc(-100% - 14px))", clic: () => entraSalita() });
   etichetta("Antipurgatorio", () => cil(.395, py(3700), vicino()), "fuori");
   const NOMI_CIELI = { "par-luna": "Luna", "par-mercurio": "Mercurio", "par-venere": "Venere", "par-sole": "Sole", "par-marte": "Marte",
     "par-giove": "Giove", "par-saturno": "Saturno", "par-stelle": "Stelle fisse", "par-primo-mobile": "Primo Mobile" };
@@ -1562,7 +1563,9 @@ function vistaIntera() { return volo(new THREE.Vector3(0, 1.2, 10.5), new THREE.
 function capovolgi() {
   const x0 = mondo.rotation.x, x1 = x0 > Math.PI / 2 ? 0 : Math.PI;
   const p0 = camera.position.clone(), t0 = controlli.target.clone();
-  const p1 = p0.clone().setY(-p0.y), t1 = t0.clone().setY(-t0.y), mio = animCamera = {};
+  // l'occhio non si specchia: girato il mondo, il monte sta in alto; la vista sale un poco per prendere anche la cima e i primi cieli
+  const su = new THREE.Vector3(0, x1 === 0 ? .55 : -.55, 0);
+  const p1 = p0.clone().add(su), t1 = t0.clone().add(su), mio = animCamera = {};
   return anima(2400, k => {
     mondo.rotation.x = x0 + (x1 - x0) * k; mondo.updateMatrixWorld();
     if (animCamera === mio) { camera.position.lerpVectors(p0, p1, k); controlli.target.lerpVectors(t0, t1, k); }
@@ -1653,8 +1656,6 @@ function prepara() {
   $("#nomi").addEventListener("click", e => { mostraNomi = !mostraNomi; e.currentTarget.setAttribute("aria-pressed", mostraNomi); sveglia(); });
   $("#taglio").value = 0;
   $("#adatta").addEventListener("click", () => { if (aperto && !inSalita) vistaIntera(); });
-  $("#salita").addEventListener("click", () => { if (aperto) entraSalita(); });
-  $("#monte").addEventListener("click", () => { if (aperto) entraMonte(); });
   pronto = true;
 }
 function ridimensiona() {
@@ -1726,7 +1727,7 @@ async function entraCocito(luogo, subito = false) {
     if (!cocito) {
       $("#tre").classList.add("carica-cocito");
       await new Promise(r => setTimeout(r, 60));
-      const m = await import("./cocito.js?v=20261206a");
+      const m = await import("./cocito.js?v=20261207a");
       cocito = m.creaCocito(renderer, { U, sveglia, leggero: LEGGERO, esci: esciDalCocito, chiudi });
       cocito.ridimensiona(W, H);
       $("#tre").classList.remove("carica-cocito");

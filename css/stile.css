@@ -137,7 +137,7 @@ body:not(.esperto) .segnaposto .su.avanti { animation: invito-su 1.8s ease-in-ou
 @keyframes invito-su { 50% { transform: translateY(-5px); } }
 body.in-moto .segnaposto .freccia { opacity: 0; pointer-events: none; }
 /* personaggi fermi sulle tavole (Catone) */
-.fermo { position: absolute; z-index: 3; transform: translate(-50%, calc(-100% + 8px)) scale(var(--k, 1)); transform-origin: 50% 100%; pointer-events: none;
+.fermo { position: absolute; z-index: 3; transform: translate(calc(-50% + var(--dx, 0px) * var(--k, 1)), calc(-100% + 8px)) scale(var(--k, 1)); transform-origin: 50% 100%; pointer-events: none;
   filter: drop-shadow(0 0 1.5px rgba(255,250,235,.95)) drop-shadow(0 2px 3px rgba(30,15,5,.45)); }
 .filo { fill: none; stroke: var(--rosso); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: .8; filter: drop-shadow(0 0 1.5px rgba(255,250,235,.95)); pointer-events: none; }
 .scena .visore, .scena .disegno { transition: opacity .25s; }
@@ -315,7 +315,7 @@ body.in-3d #viaggio, body.in-3d #annuncio { visibility: hidden; }
 #tre.in-cocito .tre-comandi, #tre.in-cocito .tre-etichette, #tre.in-cocito .tre-nome { display: none; }
 #tre.carica-cocito::after { content: "Scendo nel pozzo…"; position: absolute; inset: 0; z-index: 5; display: grid; place-items: center;
   font-style: italic; font-size: 1.3em; color: var(--carta); opacity: .8; }
-.tre-etichetta.porta { pointer-events: auto; cursor: pointer; color: var(--rosso); box-shadow: 0 0 0 1.5px var(--rosso), 0 1px 3px rgba(40,25,15,.28); }
+.tre-etichetta.porta { pointer-events: auto; cursor: pointer; color: var(--rosso); padding: .3em .85em .35em; border-radius: 14px; touch-action: manipulation; box-shadow: 0 0 0 1.5px var(--rosso), 0 1px 3px rgba(40,25,15,.28); }
 .tre-etichetta.porta:hover { background: var(--rosso); color: var(--carta); }
 .cocito[hidden] { display: none; }
 .cocito .cocito-etichette { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -404,6 +404,7 @@ body.in-cocito #segnalibro, body.in-cocito #adatta { visibility: hidden; }
   #tre .taglio input { width: 120px; }
   .tre-etichetta { font-size: 12px; }
   .tre-etichetta.grande { font-size: 13.5px; }
+  .tre-etichetta.porta { font-size: 13px; padding: .4em .9em .45em; }
   .cocito-cartiglio { top: 8px; left: 8px; right: 8px; max-width: none; padding: .45em .8em .55em; }
   .cocito-cartiglio .nome { font-size: 20px; }
   .cocito-cartiglio .persone, .cocito-cartiglio .versi { font-size: 13px; }
