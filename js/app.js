@@ -34,10 +34,20 @@
 
   // Personaggi fermi sulle tavole: Catone, custode alle pendici del Purgatorio (Purg., I-II)
   // Caronte con le anime sull'Acheronte (Inf., III); l'angelo nocchiero col vasello delle anime (Purg., II)
+  // e i custodi e le scene chiave di ogni regno, accanto al loro luogo (luogo + scarto in pixel della tavola)
   const FERMI = {
-    purgatorio: [{ chi: "catone", pos: [2050, 4010] }, { chi: "nocchiero", pos: [1000, 4330] }],
-    "inferno-pianta": [{ chi: "caronte", pos: [2102, 1612] }],
-    "inferno-sezione": [{ chi: "caronte", pos: [2300, 1345] }]
+    purgatorio: [{ chi: "catone", pos: [2050, 4010] }, { chi: "nocchiero", pos: [1000, 4330] },
+      // a destra del monte ci sono le colonne di testo di Caetani: i personaggi stanno sul fianco sinistro
+      { chi: "portiere", luogo: "pur-porta", d: [-240, 40] },
+      { chi: "superbo", luogo: "pur-c1", d: [-1250, 40] }, { chi: "matelda", luogo: "pur-eden", d: [-460, 70] }],
+    "inferno-pianta": [{ chi: "caronte", pos: [2102, 1612] },
+      // sulla pianta i cerchi sono fitti: i custodi stanno sul margine, ciascuno allineato al suo cerchio
+      { chi: "minosse", luogo: "inf-c2", margine: [2120, -.05] }, { chi: "cerbero", luogo: "inf-c3", margine: [2130, 0] }, { chi: "pluto", luogo: "inf-c4", margine: [2120, .08] },
+      { chi: "furie", luogo: "inf-dite", margine: [2250, .2] }, { chi: "gerione", luogo: "inf-burrato", margine: [2250, -.22] }],
+    "inferno-sezione": [{ chi: "caronte", pos: [2300, 1345] },
+      { chi: "minosse", luogo: "inf-c2", d: [-230, 40] }, { chi: "cerbero", luogo: "inf-c3", d: [-260, 120] },
+      { chi: "gerione", luogo: "inf-burrato", d: [330, 40] }, { chi: "lucifero", luogo: "inf-giudecca", d: [0, 470] }],
+    paradiso: [{ chi: "aquila", luogo: "par-giove", d: [360, 40] }]
   };
 
   // Tavola II di Caetani, «Ordinamento delle materie del trattato morale contenuto nell'Inferno»:
@@ -121,7 +131,11 @@
         const el2 = document.createElement("div"); el2.className = "fermo" + (f.chi === "caronte" || f.chi === "nocchiero" ? " barca" : "");
         const g = FIGURE.singolo(f.chi);
         el2.innerHTML = g.svg; el2.title = g.nome; el2.setAttribute("role", "img"); el2.setAttribute("aria-label", g.nome);
-        div.append(el2); v.fermi.push({ el: el2, pos: f.pos });
+        const q = SOSTE[f.luogo]?.[nome];
+        let pos = f.pos || (q && f.d && [q[0] + f.d[0], q[1] + f.d[1]]);
+        if (q && f.margine) { const C = [2410, 3345], a = Math.atan2(q[1] - C[1], q[0] - C[0]) + f.margine[1]; pos = [C[0] + Math.cos(a) * f.margine[0], C[1] + Math.sin(a) * f.margine[0] + 150]; }
+        if (!pos) continue;
+        div.append(el2); v.fermi.push({ el: el2, pos });
       }
     }
     $("#palcoscenico").append(div);
@@ -862,7 +876,7 @@
   // La vista 3D si carica solo la prima volta che la si apre
   $("#tre-d").addEventListener("click", () => {
     if (window.TRE?.aperto) return window.TRE.chiudi();
-    import("./tre.js?v=20261203n").then(m => m.apri()).catch(err => console.error(err));
+    import("./tre.js?v=20261205g").then(m => m.apri()).catch(err => console.error(err));
   });
   $("#tre-chiudi").addEventListener("click", () => window.TRE?.chiudi());
   window.UNIVERSO = {

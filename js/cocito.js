@@ -2,10 +2,13 @@
    Una scena a parte, staccata dalla grande mappa: il pozzo dei Giganti, il lago di Cocito con le sue quattro zone,
    Lucifero confitto nel ghiaccio, il centro della Terra con la capriola, la natural burella fino alle stelle.
    Nel 3D prende il posto degli ultimi quattro canti dell'Inferno; uscendo si torna al canto sulle tavole.
+   Si guarda come un film: tenendo premuto lo spazio (o il dito sullo schermo) la vista scorre lungo il cammino;
+   alla fine si riemerge nel 3D, sulla spiaggia del Purgatorio.
    Unità: l'altezza di Dante. Il centro della Terra è nell'origine, all'anca di Lucifero; Gerusalemme verso +y.
    Passato il centro il mondo si capovolge: da lì si sale verso l'altro emisfero. */
 import * as THREE from "../lib/three/three.module.js";
 import { OrbitControls } from "../lib/three/OrbitControls.js";
+import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261205g";
 
 const { clamp, smoothstep } = THREE.MathUtils;
 const RIDOTTO = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -524,67 +527,41 @@ export function creaCocito(renderer, { U, sveglia, leggero = false, esci, chiudi
   /* ---------- Nomi ---------- */
   function etichetta(testo, pos, d = 40, classe = "") { ETICHETTE.push({ testo, pos, d, classe, el: null, ultimo: "" }); }
 
-  /* ---------- Interfaccia ---------- */
+  /* ---------- Interfaccia: poca, come al cinema ---------- */
   const box = document.querySelector("#tre");
   const ui = document.createElement("div"); ui.className = "cocito"; ui.hidden = true;
   ui.innerHTML = `
     <div class="cocito-etichette" aria-hidden="true"></div>
-    <section class="cocito-cartiglio" aria-live="polite">
-      <p class="canto"></p><h2 class="nome"></h2><p class="colpa"></p><p class="persone"></p><p class="versi"></p><p class="citazione"></p>
-    </section>
-    <nav class="cocito-tappe" aria-label="Le tappe del fondo dell'Inferno">
-      <button class="prec" aria-label="Tappa precedente">‹</button><div class="punti"></div><button class="succ" aria-label="Tappa successiva">›</button>
-    </nav>
     <div class="cocito-azioni">
       <button class="dore">Incisione di Doré</button>
-      <button class="nomi" aria-pressed="true">Nomi</button>
+      <button class="nomi" aria-pressed="false">Nomi</button>
       <button class="mappa">Mappa 3D</button>
     </div>
     <div class="cocito-velo"></div>`;
   box.append(ui);
   const $u = s => ui.querySelector(s);
-  $u(".punti").innerHTML = TAPPE.map((t, i) => `<button data-i="${i}" title="${t.nome} · Inf., ${romano(t.canto)}" aria-label="${t.nome}"><span>${t.breve}</span></button>`).join("");
-  $u(".punti").addEventListener("click", e => { const b = e.target.closest("button"); if (b) vai(+b.dataset.i); });
-  $u(".prec").addEventListener("click", () => vai(tappa - 1));
-  $u(".succ").addEventListener("click", () => vai(tappa + 1));
-  let mostraNomi = true;
+  const schermo = schermoFilm(ui, { tocco: matchMedia("(pointer: coarse)").matches });
+  schermo.el.hidden = false;
+  let mostraNomi = false;           // il film scorre senza nomi; il docente può accenderli
   $u(".nomi").addEventListener("click", e => { mostraNomi = !mostraNomi; e.currentTarget.setAttribute("aria-pressed", mostraNomi); sveglia(); });
   $u(".mappa").addEventListener("click", () => esci());
-  $u(".dore").addEventListener("click", () => { const t = TAPPE[tappa]; U.apriCanto(0, t.canto, t.luogo, true); });
+  $u(".dore").addEventListener("click", () => { const c = CHIAVI[corrente]; U.apriCanto(0, c.canto, c.luogo, true); });
   for (const e of ETICHETTE) {
     e.el = document.createElement("div"); e.el.className = "tre-etichetta cocito-nome " + e.classe; e.el.textContent = e.testo; e.el.hidden = true;
     $u(".cocito-etichette").append(e.el);
   }
 
-  function cartiglio(t) {
-    const l = U.luogo(t.luogo) || {};
-    $u(".canto").textContent = `Inferno · Canto ${romano(t.canto)}`;
-    $u(".nome").textContent = t.nome;
-    $u(".colpa").textContent = t.id === "giganti" || t.id === "centro" || TAPPE.indexOf(t) > 6 ? "" : l.colpa || "";
-    $u(".persone").textContent = t.persone || "";
-    const v = t.verso && U.verso(t.verso);
-    $u(".versi").innerHTML = v ? v.versi.map(s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))).join("<br>") : "";
-    $u(".citazione").textContent = v ? v.citazione : "";
-    $u(".dore").hidden = !U.conDoreNelCanto(0, t.canto, t.luogo);
-    document.querySelector("#tre-d .chiudi").textContent = `Alle tavole · Inf. ${romano(t.canto)}`;
-    document.querySelector("#tre-d").title = `Torna alle tavole, al canto ${romano(t.canto)} dell'Inferno`;
-    ui.querySelectorAll(".punti button").forEach((b, i) => { b.classList.toggle("qui", i === tappa); b.setAttribute("aria-current", i === tappa ? "step" : "false"); });
-    $u(".prec").disabled = tappa <= 0; $u(".succ").disabled = tappa >= TAPPE.length - 1;
-  }
-
-  /* ---------- Controlli e movimento ---------- */
+  /* ---------- I punti delle tappe, nel mondo (prima o dopo la capriola) ---------- */
   const controlli = new OrbitControls(camera, renderer.domElement);
-  Object.assign(controlli, { enableDamping: true, dampingFactor: .08, rotateSpeed: .55, zoomSpeed: 1, enablePan: false, enabled: false });
-  controlli.addEventListener("start", () => { volo = null; });
-  let tappa = 0, volo = null, attivo = false, capovolto = false, inMoto = false;
+  Object.assign(controlli, { enableDamping: true, dampingFactor: .08, rotateSpeed: .55, zoomSpeed: 1, enablePan: false, enabled: false, minDistance: .3, maxDistance: 40 });
+  let attivo = false;
   const _w = new THREE.Vector3();
-  // un punto di una tappa, nel mondo (dopo l'eventuale capriola)
-  function nelMondo(t, chiave, capo = capovolto) {
+  function nelMondo(t, chiave, capo) {
     const salva = mondo.rotation.x; mondo.rotation.x = capo ? Math.PI : 0; mondo.updateMatrixWorld(true);
     let p;
     if (t.tubo != null) {
-      const k = chiave === "mira" ? t.tubo + .02 : t.tubo + (chiave === "poeti" ? .006 : 0);
-      p = burella.getPointAt(k); if (chiave === "poeti") p.y += 1.15; else if (chiave === "occhio") p.y -= .3;
+      const k = chiave === "mira" ? t.tubo + .03 : t.tubo + (chiave === "poeti" ? .012 : 0);
+      p = burella.getPointAt(Math.min(1, k)); if (chiave === "poeti") p.y += 1.15; else if (chiave === "occhio") p.y -= .3;
       p = mondo.localToWorld(p);
     } else if (t.spazio === "uscita") p = uscita.localToWorld(V(...t[chiave]));
     else if (t[chiave] === "mano") p = manoAnteo.getWorldPosition(new THREE.Vector3()).add(V(0, .1, 0));
@@ -597,90 +574,76 @@ export function creaCocito(renderer, { U, sveglia, leggero = false, esci, chiudi
     mondo.rotation.x = salva; mondo.updateMatrixWorld(true);
     return p;
   }
-  function posaPoeti(p, guarda) {
-    coppia.position.copy(p);
-    const d = _w.copy(guarda).sub(p); coppia.rotation.set(0, Math.atan2(d.x, d.z), 0);
+
+  /* ---------- La rotaia del film: dai Giganti alle stelle, senza fermate obbligate ---------- */
+  const T = id => TAPPE.find(t => t.id === id);
+  const CHIAVI = [];
+  const metti = (tp, d, extra = {}) => {
+    const capo = !!tp.capovolto;
+    CHIAVI.push({ p: nelMondo(tp, "occhio", capo), t: nelMondo(tp, "mira", capo), poeti: nelMondo(tp, "poeti", capo), theta: capo ? Math.PI : 0, d, canto: tp.canto, luogo: tp.luogo, luce: .6, ...extra });
+  };
+  const via = (xyz, d, rif, extra = {}) => CHIAVI.push({ p: V(...xyz), t: null, poeti: null, theta: 0, d, canto: rif.canto, luogo: rif.luogo, luce: .6, ...extra });
+  metti(T("giganti"), 6, { titolo: ["Inferno · Canto XXXI", "Il pozzo dei Giganti"] });
+  for (const p of VIE[0]) via(p, 3.6, T("giganti"));
+  metti(T("caina"), 5, { titolo: ["Canto XXXII", "Caina"] });
+  metti(T("antenora"), 5, { titolo: ["Canto XXXII", "Antenora"] });
+  metti(T("ugolino"), 6, { titolo: ["Canto XXXIII", "Il conte Ugolino"], verso: "v-inf-33-75" });
+  metti(T("tolomea"), 5, { titolo: ["Canto XXXIII", "Tolomea"] });
+  metti(T("giudecca"), 7.5, { titolo: ["Canto XXXIV", "Giudecca"] });
+  VIE[5].forEach((p, i) => via(p, 3.4, T("giudecca"), { luce: i ? 2.2 : 1 }));
+  metti(T("centro"), 4, { titolo: ["", "Il centro della Terra"], luce: 2.2 });
+  // la capriola: l'occhio resta fermo, il mondo gira attorno ai poeti
+  { const c = CHIAVI[CHIAVI.length - 1]; CHIAVI.push({ ...c, p: c.p.clone(), t: c.t.clone(), poeti: c.poeti.clone(), theta: Math.PI, d: 3.5, titolo: null, luogo: "inf-burella" }); }
+  metti(T("gambe"), 4.5, { luce: 2.2, verso: "s-capriola" });
+  for (let t = .012, primo = true; t < .985; t += .015, primo = false) {
+    metti({ tubo: t, capovolto: true, canto: 34, luogo: "inf-burella" }, .42, { luce: 3.2, ...(primo ? { titolo: ["", "La natural burella"] } : {}) });
   }
-  function limiti(t) {
-    [controlli.minDistance, controlli.maxDistance] = t.dist || [1, 40];
-    controlli.maxPolarAngle = t.polare || Math.PI;
-    lanterna.intensity = t.tubo != null ? 3.2 : t.id === "centro" || t.id === "gambe" ? 2.2 : .6;
+  metti({ spazio: "uscita", occhio: [0, 1.4, .6], mira: [0, 8, -20], poeti: [1, 0, 1.6], capovolto: true, canto: 34, luogo: "inf-burella" }, 2.5, { luce: 1 });
+  metti(T("stelle"), 0, { titolo: ["", "A riveder le stelle"], verso: "v-inf-34-139", luce: 1 });
+  // le vie intermedie guardano dove si va; i poeti vi passano a metà strada
+  for (let i = 0; i < CHIAVI.length; i++) {
+    const c = CHIAVI[i]; if (c.t && c.poeti) continue;
+    let a = i - 1; while (!CHIAVI[a].poeti) a--;
+    let b = i + 1; while (!CHIAVI[b].poeti) b++;
+    const k = (i - a) / (b - a);
+    c.t ||= CHIAVI[a].t.clone().lerp(CHIAVI[b].t, k);
+    c.poeti ||= CHIAVI[a].poeti.clone().lerp(CHIAVI[b].poeti, k);
   }
+  const rotaia = new Rotaia(CHIAVI);
+  const viaPoeti = new THREE.CatmullRomCurve3(CHIAVI.map(c => c.poeti), false, "centripetal");
   const dolce = k => (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
-  function anima(ms, f) {
-    return new Promise(ok => {
-      if (RIDOTTO) { f(1); sveglia(); return ok(); }
-      const t0 = performance.now();
-      const passo = now => { const k = Math.min(1, (now - t0) / ms); f(dolce(k), k); sveglia(); k < 1 ? requestAnimationFrame(passo) : ok(); };
-      requestAnimationFrame(passo);
-    });
-  }
-  function posa(i) {
-    const t = TAPPE[i];
-    camera.position.copy(nelMondo(t, "occhio")); controlli.target.copy(nelMondo(t, "mira"));
-    posaPoeti(nelMondo(t, "poeti"), controlli.target);
-    limiti(t); controlli.update();
-  }
-  function velo(su) { $u(".cocito-velo").classList.toggle("pieno", su); return new Promise(r => setTimeout(r, RIDOTTO ? 30 : 520)); }
-  function capriola(verso) {
-    // al centro il mondo gira attorno ai due poeti: dove era giù ora è su (Inf., XXXIV, 79-81)
-    const x0 = mondo.rotation.x, x1 = verso ? Math.PI : 0;
-    return anima(3400, k => { mondo.rotation.x = x0 + (x1 - x0) * k; }).then(() => { capovolto = verso; });
-  }
-  // il viaggio da una tappa all'altra: lungo la via, se sono vicine; altrimenti con una dissolvenza
-  async function vai(j, subito = false) {
-    if (j < 0 || j >= TAPPE.length || inMoto) return;
-    if (j === tappa && !subito) return;
-    const da = tappa, A = TAPPE[da], B = TAPPE[j];
-    tappa = j; cartiglio(B);
-    inMoto = true; controlli.enabled = false;
-    try {
-      if (subito || Math.abs(j - da) > 1) {
-        await velo(true);
-        capovolto = !!B.capovolto; mondo.rotation.x = capovolto ? Math.PI : 0; mondo.updateMatrixWorld(true);
-        posa(j); sveglia(400);
-        await velo(false);
-        return;
-      }
-      // la capriola, al centro della Terra
-      if (!!A.capovolto !== !!B.capovolto) {
-        const centro = TAPPE.findIndex(t => t.id === "centro");
-        if (da !== centro) await viaggio(A, TAPPE[centro], j < da);
-        await capriola(!!B.capovolto);
-        if (j !== centro) await viaggio(TAPPE[centro], B, false);
-      } else await viaggio(A, B, j < da);
-    } finally {
-      inMoto = false; controlli.enabled = attivo;
-      limiti(TAPPE[tappa]); sveglia(300);
+  let corrente = -1, finito = false;
+  // a ogni passo: la capriola, i poeti, la luce, i titoli e il canto del pulsante rosso
+  function accorda(w) {
+    const a = CHIAVI[w.i], b = CHIAVI[Math.min(w.i + 1, CHIAVI.length - 1)];
+    mondo.rotation.x = a.theta + (b.theta - a.theta) * dolce(w.k); mondo.updateMatrixWorld(true);
+    viaPoeti.getPoint(w.u, coppia.position);
+    const d = _w.copy(controlli.target).sub(coppia.position); coppia.rotation.set(0, Math.atan2(d.x, d.z), 0);
+    lanterna.intensity = a.luce + (b.luce - a.luce) * w.k;
+    schermo.progresso(w.u);
+    if (w.i !== corrente) {
+      corrente = w.i;
+      if (a.titolo) schermo.titolo(...a.titolo);
+      if (a.verso) schermo.sottotitolo(U.verso(a.verso));
+      $u(".dore").hidden = !U.conDoreNelCanto(0, a.canto, a.luogo);
+      document.querySelector("#tre-d .chiudi").textContent = `Alle tavole · Inf. ${romano(a.canto)}`;
+      document.querySelector("#tre-d").title = `Torna alle tavole, al canto ${romano(a.canto)} dell'Inferno`;
     }
   }
-  function viaggio(A, B, indietro) {
-    const iA = TAPPE.indexOf(A), iB = TAPPE.indexOf(B), lo = Math.min(iA, iB);
-    let punti = [nelMondo(A, "occhio")];
-    const via = VIE[lo] && Math.abs(iA - iB) === 1 ? VIE[lo].map(p => mondo.localToWorld(V(...p))) : [];
-    // nella burella si segue la galleria
-    const tubo = (t0, t1) => { const out = [], n = 24; for (let i = 1; i < n; i++) { const p = burella.getPointAt(t0 + (t1 - t0) * i / n); p.y -= .3; out.push(mondo.localToWorld(p)); } return out; };
-    if (A.id === "gambe" && B.id === "burella" || B.id === "gambe" && A.id === "burella") via.push(...(A.id === "gambe" ? tubo(0, B.tubo) : tubo(A.tubo, 0)));
-    if (A.id === "burella" && B.id === "stelle" || B.id === "burella" && A.id === "stelle") via.push(...(A.id === "burella" ? tubo(A.tubo, 1) : tubo(1, B.tubo)));
-    if (indietro && VIE[lo]) via.reverse();
-    punti.push(...via, nelMondo(B, "occhio"));
-    const curva = new THREE.CatmullRomCurve3(punti), L = curva.getLength();
-    const m0 = controlli.target.clone(), m1 = nelMondo(B, "mira"), p0 = coppia.position.clone(), p1 = nelMondo(B, "poeti");
-    const off0 = p0.clone().sub(punti[0]), off1 = p1.clone().sub(punti[punti.length - 1]);
-    const lungo = via.length > 4, avanti = new THREE.Vector3(), mira = new THREE.Vector3();
-    return anima(clamp(900 + L * 28, 1400, lungo ? 9000 : 4200), (k, lin) => {
-      const u = lungo ? lin * .15 + k * .85 : k;
-      curva.getPointAt(u, camera.position);
-      if (lungo) {         // guarda avanti lungo la galleria, poi verso la meta
-        curva.getPointAt(Math.min(1, u + .02), avanti);
-        mira.copy(avanti).lerp(m1, smoothstep(u, .82, 1));
-        controlli.target.copy(mira);
-      } else controlli.target.lerpVectors(m0, m1, k);
-      _w.copy(off0).lerp(off1, k);
-      coppia.position.copy(camera.position).add(_w);
-      if (lungo) coppia.position.copy(curva.getPointAt(Math.min(1, u + .012))).add(V(0, -.2, 0)).lerp(p1, smoothstep(u, .9, 1));
-      const d = _w.copy(controlli.target).sub(coppia.position); coppia.rotation.set(0, Math.atan2(d.x, d.z), 0);
-    }).then(() => { posaPoeti(p1, m1); });
+  const film = guida({ rotaia, camera, controlli, sveglia, aggiorna: accorda });
+  const comandi = tieniPremuto({ tela: renderer.domElement, attivo: () => attivo && !U.occupato(), cambia: v => { if (v) schermo.partito(); film.verso(v); } });
+  comandi.pulsante(schermo.$(".avanti"), 1); comandi.pulsante(schermo.$(".indietro"), -1);
+
+  function velo(su) { $u(".cocito-velo").classList.toggle("pieno", su); return new Promise(r => setTimeout(r, RIDOTTO ? 30 : 520)); }
+  // le frecce saltano da un capitolo all'altro (con una dissolvenza)
+  async function capitolo(dir) {
+    const capi = CHIAVI.map((c, i) => c.titolo ? i : -1).filter(i => i >= 0);
+    const ora = rotaia.dove(film.stato.tempo).i;
+    const j = dir > 0 ? capi.find(i => i > ora) : [...capi].reverse().find(i => rotaia.tempoDi(i) < film.stato.tempo - 1.5);
+    if (j == null) return;
+    comandi.ferma(); await velo(true);
+    corrente = -1; film.vai(rotaia.tempoDi(j)); controlli.update(); sveglia(400);
+    await velo(false);
   }
 
   /* ---------- Disegno ---------- */
@@ -688,7 +651,7 @@ export function creaCocito(renderer, { U, sveglia, leggero = false, esci, chiudi
   let W = 1, H = 1;
   function posaEtichette() {
     for (const e of ETICHETTE) {
-      let vis = mostraNomi && !inMoto;
+      let vis = mostraNomi && !film.stato.verso;
       if (vis) {
         mondo.localToWorld(_e.copy(e.pos));
         vis = _e.distanceTo(camera.position) < e.d;
@@ -700,24 +663,31 @@ export function creaCocito(renderer, { U, sveglia, leggero = false, esci, chiudi
   }
   let tempo = 0;
   return {
-    scena, camera, controlli, TAPPE,
+    scena, camera, controlli, film, rotaia, CHIAVI,
     get attivo() { return attivo; },
-    get tappa() { return tappa; },
+    // il canto e il luogo del punto del film in cui ci si trova
+    dove() { const c = CHIAVI[Math.max(0, rotaia.dove(film.stato.tempo).i)]; return { canto: c.canto, luogo: c.luogo }; },
     passo(dt, ambiente) {
       if (ambiente) { tempo += dt; for (const f of animati) f(dt, tempo); }
+      film.passo(dt);
+      // in fondo al film: le stelle, poi si esce sulla spiaggia del Purgatorio
+      if (film.fine && film.stato.verso > 0 && !finito) { finito = true; setTimeout(() => { if (attivo && film.fine) esci("purgatorio"); else finito = false; }, 3800); }
     },
     disegna() { renderer.render(scena, camera); posaEtichette(); },
     ridimensiona(w, h) { W = w; H = h; camera.aspect = w / h; camera.fov = camera.aspect < 1 ? Math.min(75, 50 / Math.pow(camera.aspect, .45)) : 50; camera.updateProjectionMatrix(); },
-    async attiva(i) {
-      attivo = true; ui.hidden = false; box.classList.add("in-cocito"); document.body.classList.add("in-cocito");
-      tappa = i; capovolto = !!TAPPE[i].capovolto; mondo.rotation.x = capovolto ? Math.PI : 0; mondo.updateMatrixWorld(true);
-      cartiglio(TAPPE[i]); posa(i); controlli.enabled = true; sveglia(600);
+    attiva(luogo, canto) {
+      attivo = true; finito = false; ui.hidden = false; box.classList.add("in-cocito"); document.body.classList.add("in-cocito");
+      // si comincia dal capitolo del luogo cliccato (o del canto in cui è Dante)
+      let i = CHIAVI.findIndex(c => c.titolo && c.luogo === luogo && (!canto || c.canto >= canto));
+      if (i < 0) i = CHIAVI.findIndex(c => c.luogo === luogo); if (i < 0) i = 0;
+      if (luogo === "inf-burella") i = CHIAVI.findIndex(c => c.verso === "s-capriola");
+      corrente = -1; film.vai(rotaia.tempoDi(i)); controlli.enabled = true; controlli.update(); sveglia(600);
     },
     disattiva() {
-      attivo = false; ui.hidden = true; controlli.enabled = false; box.classList.remove("in-cocito"); document.body.classList.remove("in-cocito");
+      attivo = false; comandi.ferma(); schermo.pulisci(); ui.hidden = true; controlli.enabled = false; box.classList.remove("in-cocito"); document.body.classList.remove("in-cocito");
       document.querySelector("#tre-d .chiudi").textContent = "Chiudi il 3D"; document.querySelector("#tre-d").title = "Esplora l'universo di Dante in tre dimensioni";
     },
-    avanti() { vai(tappa + 1); }, indietro() { vai(tappa - 1); }, vai,
+    avanti() { capitolo(1); }, indietro() { capitolo(-1); },
     velo
   };
 }

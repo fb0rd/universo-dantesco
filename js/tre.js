@@ -9,6 +9,7 @@
    Unità: il raggio della Terra. Il Purgatorio sta verso +y, Gerusalemme verso −y. */
 import * as THREE from "../lib/three/three.module.js";
 import { OrbitControls } from "../lib/three/OrbitControls.js";
+import { Rotaia, tieniPremuto, guida, schermoFilm } from "./film.js?v=20261205g";
 
 const U = window.UNIVERSO;
 const RAD = Math.PI / 180;
@@ -81,9 +82,8 @@ const FITTO = LEGGERO ? .66 : 1;
 // il fondo dell'Inferno, da vicino: una scena a parte (cocito.js), che nel 3D prende il posto degli ultimi quattro canti
 let cocito = null, inCocito = false, entrando = false;
 const LUOGHI_COCITO = ["inf-giganti", "inf-caina", "inf-antenora", "inf-tolomea", "inf-giudecca", "inf-burella"];
-function tappaCocito(luogo, canto) {
-  return { "inf-giganti": 0, "inf-caina": 1, "inf-antenora": canto === 33 ? 3 : 2, "inf-tolomea": 4, "inf-giudecca": 5, "inf-burella": 7 }[luogo] ?? 1;
-}
+// la salita dal Purgatorio ai cieli, anch'essa come un film
+let salita = null, inSalita = false;
 
 /* ---------- Geometria di base ---------- */
 const sfera = (rho, tdeg, phi) => { const t = tdeg * STRINGI * RAD; return new THREE.Vector3(rho * Math.sin(t) * Math.cos(phi), -rho * Math.cos(t), rho * Math.sin(t) * Math.sin(phi)); };
@@ -826,29 +826,62 @@ function paesaggiPurgatorio() {
       a.position.copy(cil(parete(k) + .0075, pavimento(k), f0 - .014)); a.rotation.y = Math.PI / 2 - f0; cont.add(a);
     }
   }, "pur-c1");
-  // le anime delle cornici, ciascuna con la sua pena
-  const giro = (k, n, posa, v, colore = "#e6dfd0") => {
-    const g = new THREE.Group(); mondo.add(g); PADRE = g;
-    sparsi(CORPO_ANIMA(), materiale(colore, { flatShading: true }), n, posa, PUR[k][0]);
-    PADRE = mondo; if (v) animati.push(dt => { g.rotation.y += dt * v; }); return g;
+  // le anime del monte, ciascuna nella sua pena: figure in posa, ogni schiera fusa in un solo oggetto
+  const H = .0064;
+  const schieraPur = (luogo, n, dove, colore, posa, v = 0) => {
+    const c = new THREE.Group();
+    for (let i = 0; i < n; i++) { const [r, y, a, giro = 0] = dove(i); const f = penitente(H * (.9 + caso() * .2), colore, posa, i); f.position.copy(cil(r, y, a)); f.rotation.y = Math.PI / 2 - a + giro; c.add(f); }
+    const m = fondi(c, luogo); mondo.add(m); if (v) animati.push(dt => { m.rotation.y += dt * v; }); return m;
   };
-  const suCornice = (k, f) => [parete(k) + (orlo(k) - parete(k)) * f, caso() * Math.PI * 2];
-  // i superbi, curvi sotto i massi come le figure che reggono i solai (Purg., X, 130-139)
-  {
-    const k = iPur("pur-c1"), pose = [];
-    const g = giro(k, 40, o => { const [r, a] = suCornice(k, .45 + caso() * .2); pose.push([r, a]); o.position.copy(cil(r, pavimento(k) + .0011, a)); o.rotation.set(0, -a, .9); }, .01);
-    PADRE = g; sparsi(new THREE.IcosahedronGeometry(.0012, 0), materiale("#d8d2c4", { flatShading: true }), 40, (o, i) => { const [r, a] = pose[i]; o.position.copy(cil(r - .0009, pavimento(k) + .0024, a)); }, "pur-c1"); PADRE = mondo;
+  const fascia = (k, f0, f1) => parete(k) + (orlo(k) - parete(k)) * (f0 + caso() * (f1 - f0));
+  // gli scomunicati, che vengono come le pecorelle escon del chiuso, a una, a due, a tre (Purg., III, 79-84)
+  { const k = iPur("pur-scomunicati"), a0 = PHI_SPIAGGIA + .9;
+    schieraPur("pur-scomunicati", 50, i => [fascia(k, .25, .8), pavimento(k), a0 + Math.floor(i / 3) * .035 + caso() * .02], "#e9e2d2", "gregge", .006); }
+  // i pigri, seduti all'ombra di un gran masso, Belacqua con le ginocchia abbracciate (Purg., IV, 103-111)
+  { const k = iPur("pur-pigri"), a0 = PHI_SPIAGGIA + 1.7, rm = (parete(k) + orlo(k)) / 2;
+    const masso = new THREE.Mesh(new THREE.IcosahedronGeometry(.009, 1), MAT_SASSO); masso.position.copy(cil(parete(k) + .006, pavimento(k) + .005, a0)); masso.scale.set(1, .8, 1.4); registra(masso, "pur-pigri");
+    schieraPur("pur-pigri", 16, i => [rm + (caso() - .3) * .012, pavimento(k), a0 + .03 + (i - 8) * .012], "#cdbf9f", "seduto"); }
+  // la valletta: i principi che cantano Salve, Regina; i due angeli verdi con le spade spuntate; il serpente (Purg., VII-VIII)
+  { const k = iPur("pur-valletta"), a0 = PHI_SPIAGGIA + 2.6, rm = (parete(k) + orlo(k)) / 2;
+    schieraPur("pur-valletta", 40, i => [rm + (caso() - .5) * .03, pavimento(k), a0 + (caso() - .5) * .35], "#7b3a8a", "canta");
+    const angeli = new THREE.Group();
+    for (const s2 of [-1, 1]) {
+      const g = aliDi(figurina(.0075, "#4f8a4a", "#f3e3bc"), .0075, "#7cbf5a", .55);
+      const spada = new THREE.Mesh(new THREE.BoxGeometry(.0004, .0055, .0008), materiale("#ff7a3a")); spada.position.set(.0018, .0062, .001); spada.rotation.z = -.3; g.add(spada);
+      g.position.copy(cil(orlo(k) - .004, pavimento(k) + .012, a0 + s2 * .22)); g.rotation.y = Math.PI / 2 - (a0 + s2 * .22) + Math.PI; angeli.add(g);
+    }
+    mondo.add(fondi(angeli, "pur-valletta"));
+    const serpe = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => new THREE.Vector3(i * .0022, 0, Math.sin(i * 1.3) * .0012))), 24, .00045, 5), materiale("#2f4a26"));
+    mondo.add(serpe);
+    animati.push((dt, t) => { const u = (t * .02) % 1, a = a0 + .3 - u * .6; serpe.position.copy(cil(orlo(k) - .006, pavimento(k) + .0005, a)); serpe.rotation.y = -a - Math.PI / 2; serpe.visible = u < .85; });
   }
-  // gli invidiosi, seduti contro la ripa, coperti di vil cilicio, l'uno sostenendo l'altro (Purg., XIII, 58-66)
-  { const k = iPur("pur-c2"); giro(k, 44, o => { o.position.copy(cil(parete(k) + .0013, pavimento(k) + .0009, caso() * Math.PI * 2)); o.scale.set(1, .7, 1); }, 0, "#7b7770"); }
-  // gli accidiosi, che corrono senza posa (Purg., XVIII, 94-102)
-  { const k = iPur("pur-c4"); giro(k, 46, o => { const [r, a] = suCornice(k, .4 + caso() * .3); o.position.copy(cil(r, pavimento(k) + .0016, a)); o.rotation.set(0, -a, -.35); }, .12); }
-  // gli avari, distesi bocconi, con le spalle volte in su (Purg., XIX, 70-75)
-  { const k = iPur("pur-c5"); giro(k, 50, o => { const [r, a] = suCornice(k, .3 + caso() * .5); o.position.copy(cil(r, pavimento(k) + .0006, a)); o.rotation.set(Math.PI / 2, Math.PI / 2 - a, 0, "YXZ"); }, 0, "#cfc6b4"); }
-  // i golosi, scarni, che girano sotto gli alberi (Purg., XXIII, 22-24)
-  { const k = iPur("pur-c6"); giro(k, 30, o => { const [r, a] = suCornice(k, .25 + caso() * .5); o.position.copy(cil(r, pavimento(k) + .0016, a)); o.scale.set(.6, 1, .6); }, .02, "#bfb6a2"); }
-  // i lussuriosi dentro il fuoco, in due schiere che vanno in senso contrario (Purg., XXVI, 28-36)
-  { const k = iPur("pur-c7"); for (const v of [.05, -.05]) giro(k, 26, o => { o.position.copy(cil(parete(k) + .0022 + caso() * .0015, pavimento(k) + .0016, caso() * Math.PI * 2)); }, v, "#e8c8b0"); }
+  // prima cornice: i superbi curvi sotto i massi; sulla ripa, gli intagli di marmo che parlano d'umiltà (Purg., X)
+  { const k = iPur("pur-c1");
+    schieraPur("pur-c1", 80, () => [fascia(k, .35, .75), pavimento(k), caso() * Math.PI * 2], "#d9d0bd", "curvo", .008);
+    sparsi(new THREE.BoxGeometry(.014, .008, .0008), materiale("#fbf7ee", { roughness: .3 }), 14, (o, i) => { const a = i / 14 * Math.PI * 2; o.position.copy(cil(parete(k) + .0006, pavimento(k) + .007, a)); o.rotation.y = Math.PI / 2 - a; }, "pur-c1"); }
+  // seconda: gli invidiosi, seduti contro la ripa, coperti di cilicio, l'uno appoggiato all'altro (Purg., XIII)
+  { const k = iPur("pur-c2"), a0 = caso() * 6;
+    schieraPur("pur-c2", 90, i => [parete(k) + .0035, pavimento(k), a0 + i * .07 + (i % 3) * .015], "#76726b", "seduto"); }
+  // terza: gli iracondi che vanno nel fumo, che fa velo agli occhi (Purg., XVI)
+  { const k = iPur("pur-c3"); schieraPur("pur-c3", 50, () => [fascia(k, .2, .8), pavimento(k), caso() * Math.PI * 2], "#5e5650", "cammina", .02); }
+  // quarta: gli accidiosi, che corrono gridando gli esempi di sollecitudine (Purg., XVIII)
+  { const k = iPur("pur-c4"), a0 = caso() * 6;
+    schieraPur("pur-c4", 70, i => [fascia(k, .3, .75), pavimento(k), a0 + i * .03 + caso() * .02], "#d6cdb8", "corre", .16); }
+  // quinta: gli avari, a terra bocconi, mani e piedi legati (Purg., XIX); Stazio che si alza, liberato
+  { const k = iPur("pur-c5");
+    schieraPur("pur-c5", 80, () => [fascia(k, .2, .85), pavimento(k), caso() * Math.PI * 2, caso() * Math.PI], "#cbbf9f", "prono");
+    schieraPur("pur-c5", 1, () => [(parete(k) + orlo(k)) / 2, pavimento(k), PHI_SPIAGGIA + 4.6], "#7a4e2a", "fiamma"); }
+  // sesta: i golosi, scarni, che girano attorno all'albero e tendono le mani ai pomi (Purg., XXII-XXIV)
+  { const k = iPur("pur-c6");
+    for (const f of [PHI_SPIAGGIA + 1.1, PHI_SPIAGGIA + 3.9]) schieraPur("pur-c6", 9, i => [(parete(k) + orlo(k)) / 2 + Math.cos(i * .7) * .007, pavimento(k), f + Math.sin(i * .7) * .007 / .1 * .1 + (i - 4) * .02], "#b8ad98", "magro");
+    schieraPur("pur-c6", 40, () => [fascia(k, .25, .75), pavimento(k), caso() * Math.PI * 2], "#b8ad98", "magro", .02); }
+  // settima: i lussuriosi dentro il fuoco, due schiere che si incontrano e si baciano (Purg., XXVI)
+  { const k = iPur("pur-c7");
+    for (const v of [.06, -.06]) schieraPur("pur-c7", 36, () => [parete(k) + .0028 + caso() * .0016, pavimento(k), caso() * Math.PI * 2], "#f0c8a8", "fiamma", v);
+    const bagliore = new THREE.PointLight("#ff8a3a", .002, .08, 1.5); bagliore.position.y = pavimento(k) + .01; mondo.add(bagliore); }
+  // gli angeli delle scale: un lume d'oro sopra ciascuno
+  { const pts = []; for (let k = kP + 1; k < PUR.length - 1; k++) { const f0 = PHI_SPIAGGIA + (k + 1.5) * .55; pts.push(...cil(parete(k) + .0075, pavimento(k) + .0072, f0 - .014).toArray()); }
+    const aure = nuvola(new Float32Array(pts), { colore: "#f5d27a", size: .006, opacita: .9 }); animati.push((dt, t) => { aure.material.opacity = .75 + .2 * Math.sin(t * 1.4); }); }
   // la divina processione nell'Eden (Purg., XXIX-XXX)
   {
     const P = new THREE.Group(), oro = "#d4a446";
@@ -896,7 +929,8 @@ function paesaggiParadiso() {
     return nuvola(pos, { colore, size, taglia: false, opacita });      // su fondo chiaro la luce va dipinta, non sommata
   };
   // un segno di luce che si volge sempre verso chi guarda
-  const segno = (y, figli) => { const g = new THREE.Group(); g.position.y = y; figli.forEach(f => { f.parent?.remove(f); g.add(f); }); mondo.add(g); rivolti.push(g); return g; };
+  // i segni stanno un poco davanti al pianeta, dalla parte di chi guarda, perché il pianeta non li copra
+  const segno = (y, figli) => { const g = new THREE.Group(); g.position.y = y; figli.forEach(f => { f.parent?.remove(f); f.position.z += .085; g.add(f); }); mondo.add(g); rivolti.push(g); return g; };
   const cerchio = (r, n, y0 = 0) => Array.from({ length: n }, (_, i) => new THREE.Vector3(Math.cos(i / n * Math.PI * 2) * r, y0 + Math.sin(i / n * Math.PI * 2) * r, 0));
   const additiva = (c, op) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide });
 
@@ -925,7 +959,7 @@ function paesaggiParadiso() {
     for (let i = 0; i < N; i++) { const q = aquila[Math.floor(i * aquila.length / N)]; forma[3 * i] = q.x + (caso() - .5) * .005; forma[3 * i + 1] = q.y + (caso() - .5) * .005; }
     const fasi = [...parole, forma], tempi = [3.2, 3.2, 2.4, 3.2, 3.2, 3.6, 9], T = tempi.reduce((a, b) => a + b, 0);
     const pos = Float32Array.from(parole[0]), luci = nuvola(pos, { colore: "#d9a12c", size: .02, taglia: false });
-    segno(yC("par-giove"), [luci]); luci.position.z = .075;        // davanti al pianeta, verso chi guarda
+    segno(yC("par-giove"), [luci]);        // davanti al pianeta, verso chi guarda
     animati.push((dt, t) => {
       let u = t % T, k = 0; while (u > tempi[k]) { u -= tempi[k]; k++; }
       const a = fasi[k], b = fasi[(k + 1) % fasi.length], m = smoothstep(u, tempi[k] - 1.1, tempi[k]);
@@ -1060,6 +1094,34 @@ function puntiDaTesto(testo, n, largo) {
   const sc = largo / Math.max(x1 - x0, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, m = pts.length / 2, out = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { const k = Math.floor(i * m / n); out[3 * i] = (pts[2 * k] - cx) * sc; out[3 * i + 1] = -(pts[2 * k + 1] - cy) * sc; }
   return out;
+}
+
+/* Un'anima del Purgatorio in posa, alta h (l'alto è +y, il davanti +z) */
+function penitente(h, colore, posa, i = 0) {
+  const g = new THREE.Group(), corpo = new THREE.Group(); g.add(corpo);
+  const m = materiale(colore), pelle = materiale("#e6d3bb");
+  const veste = new THREE.Mesh(new THREE.ConeGeometry(h * .19, h * .68, 7), m); veste.position.y = h * .34; corpo.add(veste);
+  const capo = new THREE.Mesh(new THREE.SphereGeometry(h * .105, 8, 6), pelle); capo.position.y = h * .79; corpo.add(capo);
+  const braccia = [-1, 1].map(s => { const b = new THREE.Group(); b.position.set(s * h * .12, h * .62, 0); const a = new THREE.Mesh(new THREE.BoxGeometry(h * .055, h * .34, h * .055), m); a.position.y = -h * .16; b.add(a); corpo.add(b); return b; });
+  if (posa === "curvo") {          // piegato sotto il sasso, «chi più e chi meno»
+    corpo.rotation.x = .85 + (i % 3) * .15;
+    const sasso = new THREE.Mesh(new THREE.IcosahedronGeometry(h * (.26 + (i % 4) * .04), 0), materiale("#d9d2c2")); sasso.position.set(0, h * .62, -h * .2); corpo.add(sasso);
+    braccia.forEach(b => { b.rotation.x = -2.6; });
+  } else if (posa === "seduto") {   // seduto, le ginocchia al petto
+    corpo.scale.y = .62; corpo.rotation.x = -.18; braccia.forEach(b => { b.rotation.x = -1.1; b.rotation.z = 0; });
+  } else if (posa === "corre") {    // di corsa, chino in avanti
+    corpo.rotation.x = .45; braccia[0].rotation.x = .9; braccia[1].rotation.x = -.9;
+  } else if (posa === "prono") {    // bocconi, la faccia a terra
+    corpo.rotation.x = Math.PI / 2; g.position.y = 0; corpo.position.y = h * .12;
+    braccia.forEach(b => { b.rotation.x = -.2; });
+  } else if (posa === "magro") {    // scarno, le mani tese verso i pomi
+    corpo.scale.set(.55, 1, .55); braccia.forEach(b => { b.rotation.x = -2.7; });
+  } else if (posa === "canta" || posa === "fiamma") {
+    braccia.forEach((b, k) => { b.rotation.x = posa === "canta" ? -1.2 : -2.9; b.rotation.z = (k ? -1 : 1) * (posa === "canta" ? .5 : .15); });
+  } else if (posa === "gregge") {   // timidi, il capo basso
+    corpo.rotation.x = .3; corpo.scale.setScalar(.92);
+  }
+  return g;
 }
 
 /* Inferno: custodi, demoni, schiere (Inf., V–XXIII) */
@@ -1363,8 +1425,9 @@ function nomi() {
   etichetta("Castello del Limbo", sfera(.905, 54, azimutPianta("inf-c1")), "dentro");
   etichetta("Mura di Dite", () => sfera(.74, 40, lontano()), "dentro");
   etichetta("Abisso di Gerione", () => sfera(.42, 24.4, lontano()), "dentro");
-  etichetta("Lago ghiacciato di Cocito ↓", new THREE.Vector3(0, -.08, 0), "asse", { classe: "porta", sempre: true, clic: () => entraCocito("inf-giganti") });
-  etichetta("Monte del Purgatorio", new THREE.Vector3(0, py(1170) + .075, 0), "fuori", { classe: "grande" });
+  etichetta("Al lago ghiacciato di Cocito ↓", new THREE.Vector3(0, -.08, 0), "asse", { classe: "porta", sempre: true, clic: () => entraCocito("inf-giganti") });
+  etichetta("Monte del Purgatorio ⟳", new THREE.Vector3(0, py(1170) + .075, 0), "fuori", { classe: "grande porta", sempre: true, clic: () => entraMonte() });
+  etichetta("Sali ai cieli ↑", new THREE.Vector3(0, py(1170) + .075, 0), "fuori", { classe: "porta", sempre: true, sposta: "translate(-50%, calc(-100% - 20px))", clic: () => entraSalita() });
   etichetta("Antipurgatorio", () => cil(.395, py(3700), vicino()), "fuori");
   const NOMI_CIELI = { "par-luna": "Luna", "par-mercurio": "Mercurio", "par-venere": "Venere", "par-sole": "Sole", "par-marte": "Marte",
     "par-giove": "Giove", "par-saturno": "Saturno", "par-stelle": "Stelle fisse", "par-primo-mobile": "Primo Mobile" };
@@ -1548,8 +1611,10 @@ function prepara() {
     const w = tocco ? Math.min(260, W - 20) : 0;
     nome.style.transform = tocco ? `translate(${clamp(x - w / 2, 10, W - w - 10)}px, ${clamp(y + 18, 10, H - 120)}px)` : `translate(${x + 14}px, ${y + 16}px)`;
   };
-  renderer.domElement.addEventListener("pointerdown", e => { giu = [e.clientX, e.clientY]; if (e.pointerType !== "mouse") nome.hidden = true; });
+  let quando = 0;
+  renderer.domElement.addEventListener("pointerdown", e => { giu = [e.clientX, e.clientY]; quando = performance.now(); if (e.pointerType !== "mouse") nome.hidden = true; });
   renderer.domElement.addEventListener("pointerup", e => {
+    if (inSalita && performance.now() - quando > 250) return;           // era un «tieni premuto»: il film, non un clic
     if (inCocito || !giu || Math.hypot(e.clientX - giu[0], e.clientY - giu[1]) > (e.pointerType === "mouse" ? 5 : 12)) return;
     const l = sottoIlCursore(e);
     // col dito non c'è il passaggio del cursore: il primo tocco mostra il nome, e la scheda dice che cosa si può fare
@@ -1570,9 +1635,10 @@ function prepara() {
   // la tastiera, finché il modello è aperto, muove la vista e non il cammino
   addEventListener("keydown", e => {
     if (!aperto || U.occupato() || !document.body.classList.contains("in-3d")) return;
-    if (inCocito) {
-      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (d) { e.preventDefault(); e.stopImmediatePropagation(); d > 0 ? cocito.avanti() : cocito.indietro(); }
+    if (inMonte) return;
+    if (inCocito || inSalita) {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], f = inCocito ? cocito : salita;
+      if (d) { e.preventDefault(); e.stopImmediatePropagation(); d > 0 ? f.avanti() : f.indietro(); }
       else if (e.key === "Enter" && !e.target.closest?.("button, input")) e.stopImmediatePropagation();
       return;
     }
@@ -1586,7 +1652,9 @@ function prepara() {
   $("#capovolgi").addEventListener("click", () => { if (aperto) capovolgi(); });
   $("#nomi").addEventListener("click", e => { mostraNomi = !mostraNomi; e.currentTarget.setAttribute("aria-pressed", mostraNomi); sveglia(); });
   $("#taglio").value = 0;
-  $("#adatta").addEventListener("click", () => { if (aperto) vistaIntera(); });
+  $("#adatta").addEventListener("click", () => { if (aperto && !inSalita) vistaIntera(); });
+  $("#salita").addEventListener("click", () => { if (aperto) entraSalita(); });
+  $("#monte").addEventListener("click", () => { if (aperto) entraMonte(); });
   pronto = true;
 }
 function ridimensiona() {
@@ -1619,6 +1687,8 @@ function ciclo(now = performance.now()) {
     cocito.disegna();
     return;
   }
+  if (inSalita) salita.film.passo(dt);
+  if (inMonte) monte.passo(dt);
   if (controlli.update()) sveglia();
   // lo spicchio tolto segue, con calma, il lato da cui si guarda
   mondo.worldToLocal(dallaCamera.copy(camera.position));
@@ -1642,7 +1712,8 @@ function ciclo(now = performance.now()) {
 async function entraCocito(luogo, subito = false) {
   if (inCocito || entrando) return;
   entrando = true;
-  const k = tappaCocito(luogo, U.viaggio?.n);
+  if (inSalita) esciSalita(true);
+  if (inMonte) esciMonte(true);
   const velo = $("#tre .velo-nero");
   try {
     if (!subito) {
@@ -1655,32 +1726,188 @@ async function entraCocito(luogo, subito = false) {
     if (!cocito) {
       $("#tre").classList.add("carica-cocito");
       await new Promise(r => setTimeout(r, 60));
-      const m = await import("./cocito.js?v=20261203n");
+      const m = await import("./cocito.js?v=20261205g");
       cocito = m.creaCocito(renderer, { U, sveglia, leggero: LEGGERO, esci: esciDalCocito, chiudi });
       cocito.ridimensiona(W, H);
       $("#tre").classList.remove("carica-cocito");
     }
     inCocito = true; controlli.enabled = false;
     $("#tre .tre-etichette").hidden = true;
-    await cocito.attiva(k);
+    cocito.attiva(luogo, U.viaggio?.ci === 0 ? U.viaggio.n : 0);
     sveglia(800);
   } finally {
     entrando = false;
     requestAnimationFrame(() => velo.classList.remove("pieno", "subito"));
   }
 }
-async function esciDalCocito() {
+async function esciDalCocito(dove) {
   if (!inCocito) return;
   const velo = $("#tre .velo-nero");
   velo.classList.add("pieno"); await new Promise(r => setTimeout(r, RIDOTTO ? 30 : 450));
   inCocito = false; cocito.disattiva(); controlli.enabled = true;
   $("#tre .tre-etichette").hidden = false;
+  // in fondo al film del Cocito si riemerge nel 3D: il mondo capovolto, sulla spiaggia del Purgatorio
+  if (dove === "purgatorio") { await entraSalita(true); requestAnimationFrame(() => velo.classList.remove("pieno")); return; }
   // si risale e si guarda il pozzo da sopra, con l'Inferno scoperchiato
   if (!scoperchiato) { scoperchiato = true; calotta.visible = false; calotta.position.set(.5, -2.2, 0); calotta.rotation.z = -.7; $("#scoperchia").textContent = "Richiudi"; $("#scoperchia").classList.remove("invito"); }
   camera.position.copy(mondo.localToWorld(new THREE.Vector3(.05, -.35, .1))); controlli.target.copy(mondo.localToWorld(new THREE.Vector3(0, -.05, 0)));
   sveglia(600);
   requestAnimationFrame(() => velo.classList.remove("pieno"));
   vistaInferno(2200);
+}
+
+
+/* ---------- La salita: dalla spiaggia del Purgatorio, cornice dopo cornice, e poi di cielo in cielo ----------
+   Come nel Cocito, si tiene premuto lo spazio (o il dito) e la vista sale; da fermi ci si guarda attorno da vicino. */
+function chiaviSalita() {
+  const cil = (r, y, phi) => new THREE.Vector3(r * Math.cos(phi), y, r * Math.sin(phi));
+  const pav = k => py(PUR[k][2]), orlo = k => PUR[k][3] * KP, parete = k => (PUR[k + 1] ? PUR[k + 1][3] * KP : 0);
+  const canto = (l, regno) => { const c = U.luogo(l)?.canti?.[0]; return c ? `${regno} · Canto ${c}` : regno; };
+  const C = [], a0 = PHI_SPIAGGIA - .45;
+  C.push({ p: cil(.565, .862, a0 - .05), t: cil(.45, .897, PHI_SPIAGGIA - .2), d: 6, luogo: "pur-spiaggia", titolo: [canto("pur-spiaggia", "Purgatorio"), U.nome("pur-spiaggia")] });
+  PUR.forEach(([l], k) => {
+    if (l === "pur-eden") return;
+    const a = a0 + (k + 1) * .5;
+    C.push({ p: cil(orlo(k) + .042, pav(k) + .017, a), t: cil((parete(k) + orlo(k)) / 2, pav(k) + .003, a + .2), d: 4, luogo: l, titolo: [canto(l, "Purgatorio"), U.nome(l)] });
+  });
+  const yE = py(1170);
+  C.push({ p: cil(.068, yE + .026, PHI_SPIAGGIA + 1.95), t: cil(.016, yE + .003, PHI_SPIAGGIA + 2.4), d: 6, luogo: "pur-eden", titolo: [canto("pur-eden", "Purgatorio"), U.nome("pur-eden")] });
+  C.push({ p: cil(.12, yE + .28, PHI_SPIAGGIA + 2.6), t: new THREE.Vector3(0, 1.55, 0), d: 4.5, luogo: "pur-eden", verso: "v-pur-33-145" });
+  CIELI.forEach(([l, r0, r1], i) => {
+    const y = (r0 + r1) / 2, a = PHI_SPIAGGIA + 3 + i * .75;
+    C.push({ p: cil(.52, y + .03, a), t: new THREE.Vector3(0, y, 0), d: 5, luogo: l, titolo: [canto(l, "Paradiso"), U.nome(l)] });
+  });
+  C.push({ p: cil(.58, ROSA_Y + .42, PHI_SPIAGGIA + 3 + 9 * .75), t: new THREE.Vector3(0, ROSA_Y + .03, 0), d: 0, luogo: "par-empireo", titolo: [canto("par-empireo", "Paradiso"), U.nome("par-empireo")], verso: "v-par-33-145" });
+  return C;
+}
+function preparaSalita() {
+  const C = chiaviSalita(), rotaia = new Rotaia(C);
+  const schermo = schermoFilm($("#tre"), { tocco: TOCCO, classe: "salita" });
+  const azioni = document.createElement("div"); azioni.className = "salita-azioni";
+  azioni.innerHTML = `<button class="dore">Incisione di Doré</button><button class="libera">Vista libera</button>`;
+  schermo.el.append(azioni);
+  let corrente = -1;
+  const accorda = w => {
+    schermo.progresso(w.u);
+    if (w.i === corrente) return;
+    corrente = w.i; const c = C[w.i];
+    if (c.titolo) schermo.titolo(...c.titolo);
+    if (c.verso) schermo.sottotitolo(U.verso(c.verso));
+    azioni.querySelector(".dore").hidden = !U.conDore(c.luogo);
+  };
+  const film = guida({ rotaia, camera, controlli, sveglia, aggiorna: accorda });
+  const comandi = tieniPremuto({ tela: renderer.domElement, attivo: () => inSalita && !U.occupato(), cambia: v => { if (v) { schermo.partito(); nome.hidden = true; } film.verso(v); } });
+  const nome = $("#tre .tre-nome");
+  comandi.pulsante(schermo.$(".avanti"), 1); comandi.pulsante(schermo.$(".indietro"), -1);
+  azioni.querySelector(".libera").addEventListener("click", () => esciSalita());
+  azioni.querySelector(".dore").addEventListener("click", () => { const c = C[Math.max(0, corrente)]; U.teletrasporta(c.luogo); });
+  const capitolo = dir => {
+    const capi = C.map((c, i) => c.titolo ? i : -1).filter(i => i >= 0), ora = rotaia.dove(film.stato.tempo).i;
+    const j = dir > 0 ? capi.find(i => i > ora) : [...capi].reverse().find(i => rotaia.tempoDi(i) < film.stato.tempo - 1.5);
+    if (j == null) return;
+    comandi.ferma(); volo(...(() => { const p = new THREE.Vector3(), t = new THREE.Vector3(); rotaia.posa(rotaia.tempoDi(j), p, t); return [mondo.localToWorld(p), mondo.localToWorld(t)]; })(), 1400)
+      .then(() => { film.stato.tempo = rotaia.tempoDi(j); corrente = -1; accorda(rotaia.dove(film.stato.tempo)); });
+  };
+  return { film, schermo, comandi, avanti: () => capitolo(1), indietro: () => capitolo(-1), rotaia, ricomincia() { corrente = -1; } };
+}
+// l'Inferno in basso, il Purgatorio in alto: le chiavi della salita sono scritte con il mondo dritto
+async function entraSalita(daCocito = false) {
+  if (inSalita || inCocito) return;
+  if (inMonte) esciMonte(true);
+  if (!salita) salita = preparaSalita();
+  const velo = $("#tre .velo-nero");
+  if (!daCocito) { velo.classList.add("pieno"); await new Promise(r => setTimeout(r, RIDOTTO ? 30 : 500)); }
+  inSalita = true; animCamera = null;
+  mondo.rotation.x = 0; mondo.updateMatrixWorld(true);
+  taglio.ampiezza = 0; $("#taglio").value = 0;
+  // le chiavi della rotaia sono nel sistema del mondo, che ora coincide con quello della scena
+  controlli.minDistance = .004; controlli.maxDistance = 3;
+  $("#tre").classList.add("in-salita"); salita.schermo.el.hidden = false;
+  salita.ricomincia(); salita.film.vai(0); controlli.enabled = true; controlli.update(); sveglia(800);
+  if (!daCocito) requestAnimationFrame(() => velo.classList.remove("pieno"));
+}
+function esciSalita(subito = false) {
+  if (!inSalita) return;
+  inSalita = false; salita.comandi.ferma(); salita.film.verso(0); salita.schermo.pulisci(); salita.schermo.el.hidden = true;
+  $("#tre").classList.remove("in-salita");
+  controlli.minDistance = .05; controlli.maxDistance = 16; controlli.enabled = true;
+  if (!subito) vistaIntera();
+  sveglia(400);
+}
+
+/* ---------- Il giro del monte: si gira attorno al Purgatorio e si sale di cornice in cornice ----------
+   trascinare in orizzontale = girare attorno al monte; in verticale (o rotella, o frecce ↑↓) = salire e scendere;
+   due dita o + e − = avvicinarsi. L'occhio sta sempre appena fuori dall'orlo della cornice e guarda lungo il giro. */
+let monte = null, inMonte = false;
+function preparaMonte() {
+  const cil = (r, y, phi) => new THREE.Vector3(r * Math.cos(phi), y, r * Math.sin(phi));
+  const LIV = [{ l: "pur-spiaggia", rIn: .43, rOut: .47, y: Math.sqrt(1 - .45 * .45) + .004 }];
+  PUR.forEach(([l, , alto, hw], k) => LIV.push({ l, rIn: PUR[k + 1] ? PUR[k + 1][3] * KP : 0, rOut: hw * KP, y: py(alto) }));
+  const N = LIV.length - 1;
+  const st = { a: PHI_SPIAGGIA - .1, h: 0, z: 1, A: PHI_SPIAGGIA - .1, Hh: 0, Z: 1, liv: -1 };
+  const el = document.createElement("div"); el.className = "monte"; el.hidden = true;
+  el.innerHTML = `<div class="monte-titolo" aria-live="polite"><p class="sopra"></p><h2 class="nome"></h2><p class="colpa"></p></div>
+    <nav class="monte-scala" aria-label="Le cornici del monte">${LIV.map((v, i) => `<button data-i="${i}" title="${U.nome(v.l)}"><span>${U.nome(v.l)}</span></button>`).reverse().join("")}</nav>
+    <div class="monte-azioni"><button class="dore">Incisione di Doré</button><button class="sali">Sali ai cieli</button><button class="libera">Vista libera</button></div>
+    <p class="monte-aiuto">${TOCCO ? "Trascina di lato per girare il monte · in su e in giù per cambiare cornice · due dita per avvicinarti" : "Trascina di lato per girare il monte · in su e in giù (o rotella) per cambiare cornice · + e − per avvicinarti"}</p>`;
+  $("#tre").append(el);
+  el.querySelector(".monte-scala").addEventListener("click", e => { const b = e.target.closest("button"); if (b) st.Hh = +b.dataset.i; sveglia(); });
+  el.querySelector(".libera").addEventListener("click", () => esciMonte());
+  el.querySelector(".sali").addEventListener("click", () => { esciMonte(true); entraSalita(); });
+  el.querySelector(".dore").addEventListener("click", () => U.teletrasporta(LIV[Math.round(st.h)].l));
+  // il trascinamento, a uno o due dita
+  const tela = renderer.domElement, dita = new Map(); let pizzico = 0;
+  tela.addEventListener("pointerdown", e => { if (!inMonte) return; dita.set(e.pointerId, [e.clientX, e.clientY]); if (dita.size === 2) { const [p, q] = [...dita.values()]; pizzico = Math.hypot(p[0] - q[0], p[1] - q[1]); } });
+  tela.addEventListener("pointermove", e => {
+    if (!inMonte || !dita.has(e.pointerId)) return;
+    const [x0, y0] = dita.get(e.pointerId); dita.set(e.pointerId, [e.clientX, e.clientY]);
+    if (dita.size === 2) { const [p, q] = [...dita.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (pizzico) st.Z = clamp(st.Z * pizzico / d, .45, 3); pizzico = d; }
+    else { st.A -= (e.clientX - x0) * .006; st.Hh = clamp(st.Hh + (e.clientY - y0) * .012, 0, N); }
+    sveglia();
+  });
+  for (const t of ["pointerup", "pointercancel", "pointerleave"]) tela.addEventListener(t, e => { dita.delete(e.pointerId); if (dita.size < 2) pizzico = 0; });
+  tela.addEventListener("wheel", e => { if (!inMonte) return; e.preventDefault(); if (e.ctrlKey) st.Z = clamp(st.Z * (1 + e.deltaY * .002), .45, 3); else st.Hh = clamp(st.Hh - e.deltaY * .004, 0, N); sveglia(); }, { passive: false });
+  const tasti = { ArrowLeft: () => { st.A += .3; }, ArrowRight: () => { st.A -= .3; }, ArrowUp: () => { st.Hh = Math.min(N, Math.round(st.Hh) + 1); }, ArrowDown: () => { st.Hh = Math.max(0, Math.round(st.Hh) - 1); }, "+": () => { st.Z = clamp(st.Z * .8, .45, 3); }, "=": () => { st.Z = clamp(st.Z * .8, .45, 3); }, "-": () => { st.Z = clamp(st.Z * 1.25, .45, 3); } };
+  addEventListener("keydown", e => { if (!inMonte || U.occupato() || !tasti[e.key]) return; e.preventDefault(); e.stopImmediatePropagation(); tasti[e.key](); sveglia(); }, true);
+  const lerpLiv = (h, chiave) => { const k = Math.min(N - 1, Math.floor(h)), f = h - k; return LIV[k][chiave] + (LIV[k + 1][chiave] - LIV[k][chiave]) * f; };
+  function passo(dt) {
+    const k = 1 - Math.exp(-dt * 6);
+    st.a += (st.A - st.a) * k; st.h += (st.Hh - st.h) * k; st.z += (st.Z - st.z) * k;
+    const muove = Math.abs(st.A - st.a) + Math.abs(st.Hh - st.h) + Math.abs(st.Z - st.z) > 1e-4;
+    const rIn = lerpLiv(st.h, "rIn"), rOut = lerpLiv(st.h, "rOut"), y = lerpLiv(st.h, "y"), largo = Math.max(.012, rOut - rIn);
+    // l'occhio, fuori dall'orlo e un poco sopra; lo sguardo lungo il giro della cornice
+    camera.position.copy(cil(rOut + largo * .6 * st.z + .012 * st.z, y + (.012 + largo * .35) * st.z, st.a));
+    controlli.target.copy(cil((rIn + rOut) / 2, y + .003, st.a + (.05 + largo * 2.4) / Math.max(.08, rOut)));
+    camera.lookAt(controlli.target);
+    const liv = Math.round(st.h);
+    if (liv !== st.liv) {
+      st.liv = liv; const l = LIV[liv].l, info = U.luogo(l) || {};
+      el.querySelector(".sopra").textContent = `Purgatorio · Canto ${info.canti?.[0] || ""}`;
+      el.querySelector(".nome").textContent = U.nome(l);
+      el.querySelector(".colpa").textContent = info.colpa || "";
+      el.querySelector(".dore").hidden = !U.conDore(l);
+      el.querySelectorAll(".monte-scala button").forEach(b => b.classList.toggle("qui", +b.dataset.i === liv));
+    }
+    if (muove) sveglia();
+  }
+  return { el, st, passo, LIV };
+}
+function entraMonte(livello = 0) {
+  if (inMonte || inCocito) return;
+  if (inSalita) esciSalita(true);
+  if (!monte) monte = preparaMonte();
+  inMonte = true; animCamera = null; controlli.enabled = false;
+  mondo.rotation.x = 0; mondo.updateMatrixWorld(true);
+  taglio.ampiezza = 0; $("#taglio").value = 0;
+  Object.assign(monte.st, { Hh: livello, h: livello, liv: -1 });
+  $("#tre").classList.add("in-monte"); monte.el.hidden = false; $("#tre .tre-nome").hidden = true;
+  monte.passo(0); sveglia(800);
+}
+function esciMonte(subito = false) {
+  if (!inMonte) return;
+  inMonte = false; monte.el.hidden = true; $("#tre").classList.remove("in-monte"); controlli.enabled = true;
+  if (!subito) vistaIntera();
+  sveglia(400);
 }
 
 let primaVolta = true;
@@ -1717,13 +1944,15 @@ export async function chiudi() {
   if (!aperto) return;
   // dal fondo dell'Inferno si torna alle tavole al canto della tappa in cui ci si trova
   if (inCocito) {
-    const t = cocito.TAPPE[cocito.tappa];
+    const t = cocito.dove();
     inCocito = false; cocito.disattiva(); controlli.enabled = true; $("#tre .tre-etichette").hidden = false;
     U.apriCanto(0, t.canto, t.luogo, false);
   }
+  if (inSalita) esciSalita(true);
+  if (inMonte) esciMonte(true);
   $("#tre").classList.remove("visibile");
   $("#tre .tre-nome").hidden = true;
   document.body.classList.remove("in-3d");
   setTimeout(() => { if (!document.body.classList.contains("in-3d")) { aperto = false; $("#tre").hidden = true; } }, 600);
 }
-window.TRE = { apri, chiudi, get aperto() { return aperto; }, get inCocito() { return inCocito; } };
+window.TRE = { apri, chiudi, get aperto() { return aperto; }, get inCocito() { return inCocito; }, get inSalita() { return inSalita; } };
